@@ -242,6 +242,9 @@ export default function Shop() {
   const [sort, setSort] = useState("featured");
   const [maxPrice, setMaxPrice] = useState("any");
   const [petSafeOnly, setPetSafeOnly] = useState(false);
+  const [lightF, setLightF] = useState("any");
+  const [careF, setCareF] = useState("any");
+  const [roomF, setRoomF] = useState("any");
   const [cart, setCart] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(CART_KEY)) || [];
@@ -284,13 +287,17 @@ export default function Shop() {
       if (q.trim() && !q.trim().split(/\s+/).some((w) => `${p.name} ${p.blurb} ${p.category}`.toLowerCase().includes(w))) return false;
       if (maxPrice !== "any" && priceNum(p.price) > Number(maxPrice)) return false;
       if (petSafeOnly && p.petSafe !== true) return false;
+      // Care filters read the structured attrs from catalog.json (plants only)
+      if (lightF !== "any" && p.attrs?.light !== lightF) return false;
+      if (careF !== "any" && p.attrs?.care !== careF) return false;
+      if (roomF !== "any" && !p.attrs?.bestFor?.includes(roomF)) return false;
       return true;
     });
     if (sort === "low") list = [...list].sort((a, b) => priceNum(a.price) - priceNum(b.price));
     if (sort === "high") list = [...list].sort((a, b) => priceNum(b.price) - priceNum(a.price));
     if (sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [active, query, sort, maxPrice, petSafeOnly, situation]);
+  }, [active, query, sort, maxPrice, petSafeOnly, situation, lightF, careF, roomF]);
 
   const select =
     "rounded-full border border-stone-900/15 bg-emerald-950 px-4 py-2 text-xs font-medium text-stone-200 focus:border-emerald-400 focus:outline-none";
@@ -350,6 +357,27 @@ export default function Shop() {
             <option value="500">Under ₹500</option>
             <option value="1000">Under ₹1,000</option>
           </select>
+          <select value={lightF} onChange={(e) => setLightF(e.target.value)} className={select} aria-label="Light needed">
+            <option value="any">Any light</option>
+            <option value="low">Low light</option>
+            <option value="medium">Medium light</option>
+            <option value="bright">Bright light</option>
+          </select>
+          <select value={careF} onChange={(e) => setCareF(e.target.value)} className={select} aria-label="Care level">
+            <option value="any">Any care level</option>
+            <option value="easy">Easy care</option>
+            <option value="moderate">Moderate care</option>
+            <option value="expert">Expert care</option>
+          </select>
+          <select value={roomF} onChange={(e) => setRoomF(e.target.value)} className={select} aria-label="Best for">
+            <option value="any">Any spot</option>
+            <option value="balcony">Balcony</option>
+            <option value="bedroom">Bedroom</option>
+            <option value="office">Office</option>
+            <option value="living-room">Living room</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="garden">Garden</option>
+          </select>
           <label className="flex cursor-pointer items-center gap-2 text-xs text-stone-300">
             <input type="checkbox" checked={petSafeOnly} onChange={(e) => setPetSafeOnly(e.target.checked)} className="accent-emerald-500" />
             Pet-safe only
@@ -403,7 +431,7 @@ export default function Shop() {
           <div className="mx-auto max-w-md text-center">
             <p className="text-stone-300">No products match your filters.</p>
             <button
-              onClick={() => { setActive("All"); setQuery(""); setMaxPrice("any"); setPetSafeOnly(false); setSituation(null); }}
+              onClick={() => { setActive("All"); setQuery(""); setMaxPrice("any"); setPetSafeOnly(false); setSituation(null); setLightF("any"); setCareF("any"); setRoomF("any"); }}
               className="mt-4 rounded-full border border-stone-900/20 px-5 py-2 text-xs font-semibold text-stone-200"
             >
               Clear filters
