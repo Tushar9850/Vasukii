@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "brand": "Vasukii",
+    "city": "Lucknow",
+    "currency": "INR",
+    "delivery": { "fee": 75, "freeAbove": 399 },
+    "idPrefixes": {
+      "PL": "Plants",
+      "PT": "Pots & Planters",
+      "SO": "Soil & Fertilizers",
+      "SD": "Seeds",
+      "TL": "Tools",
+      "CB": "Combos & Gift Sets",
+      "SV": "Services"
+    },
+    "notes": "Entries with needsReview=true are placeholders. Fill price/details before setting inStock=true."
+  },
+
+  "categories": [
+    {
+      "slug": "plants",
+      "name": "Plants",
+      "children": [
+        { "slug": "plants/indoor", "name": "Indoor Plants" },
+        { "slug": "plants/outdoor", "name": "Outdoor Plants" },
+        { "slug": "plants/bonsai", "name": "Bonsai" },
+        { "slug": "plants/flowering", "name": "Flowering Plants" }
+      ]
+    },
+    {
+      "slug": "pots",
+      "name": "Pots & Planters",
+      "children": [
+        { "slug": "pots/plastic", "name": "Plastic Pots" },
+        { "slug": "pots/ceramic", "name": "Ceramic Pots" },
+        { "slug": "pots/hanging", "name": "Hanging Planters" }
+      ]
+    },
+    {
+      "slug": "soil",
+      "name": "Soil & Fertilizers",
+      "children": [
+        { "slug": "soil/potting-mix", "name": "Potting Mix" },
+        { "slug": "soil/fertilizers", "name": "Fertilizers" }
+      ]
+    },
+    {
+      "slug": "seeds",
+      "name": "Seeds",
+      "children": [
+        { "slug": "seeds/flower", "name": "Flower Seeds" },
+        { "slug": "seeds/vegetable", "name": "Vegetable & Herb Seeds" }
+      ]
+    },
+    {
+      "slug": "tools",
+      "name": "Gardening Tools",
+      "children": [
+        { "slug": "tools/hand-tools", "name": "Hand Tools" },
+        { "slug": "tools/watering", "name": "Watering" }
+      ]
+    },
+    {
+      "slug": "combos",
+      "name": "Combos & Gift Sets",
+      "children": []
+    },
+    {
+      "slug": "services",
+      "name": "Services",
+      "children": [
+        { "slug": "services/gardening", "name": "On-demand Gardening" },
+        { "slug": "services/vertical-walls", "name": "Vertical Plant Walls" },
+        { "slug": "services/custom-design", "name": "Custom Garden Design" }
+      ]
+    }
+  ],
+
+  "attributes": {
+    "light": ["low", "medium", "bright"],
+    "water": ["low", "medium", "high"],
+    "care": ["easy", "moderate", "expert"],
+    "petSafe": [true, false],
+    "bestFor": ["balcony", "bedroom", "office", "living-room", "kitchen", "garden"],
+    "size": ["small", "medium", "large"],
+    "priceBand": ["under-199", "200-499", "500-999", "1000-plus"]
+  },
+
+  "collections": {
+    "bestsellers": "tag:bestseller",
+    "under-199": "priceBand:under-199",
+    "low-light-plants": "light:low",
+    "easy-care": "care:easy",
+    "pet-safe": "petSafe:true",
+    "gifts": "tag:gift"
+  },
+
+  "products": [
+    {
+      "id": "PL-001",
+      "name": "Money Plant (Golden Pothos)",
+      "category": "plants/indoor",
+      "price": 149,
+      "priceBand": "under-199",
+      "size": "small",
+      "light": "low",
+      "water": "medium",
+      "care": "easy",
+      "petSafe": false,
+      "bestFor": ["bedroom", "office", "living-room"],
+      "tags": ["bestseller", "air-purifying", "gift"],
+      "inStock": true,
+      "images": ["PL-001-1.jpg"]
+    },
+    {
+      "id": "PL-002",
+      "name": "Areca Palm",
+      "category": "plants/indoor",
+      "price": 299,
+      "priceBand": "200-499",
+      "size": "medium",
+      "light": "bright",
+      "water": "medium",
+      "care": "moderate",
+      "petSafe": true,
+      "bestFor": ["living-room", "balcony"],
+      "tags": ["air-purifying"],
+      "inStock": true,
+      "images": ["PL-002-1.jpg"]
+    },
+    {
+      "id": "PL-003",
+      "name": "Rubber Plant",
+      "category": "plants/indoor",
+      "price": 199,
+      "priceBand": "under-199",
+      "size": "medium",
+      "light": "medium",
+      "water": "low",
+      "care": "easy",
+      "petSafe": false,
+      "bestFor": ["living-room", "office"],
+      "tags": ["bestseller"],
+      "inStock": true,
+      "images": ["PL-003-1.jpg"]
+    },
+    {
+      "id": "PL-004",
+      "name": "Spider Plant",
+      "category": "plants/indoor",
+      "price": 189,
+      "priceBand": "under-199",
+      "size": "small",
+      "light": "medium",
+      "water": "medium",
+      "care": "easy",
+      "petSafe": true,
+      "bestFor": ["bedroom", "kitchen", "office"],
+      "tags": ["air-purifying", "hanging-friendly"],
+      "inStock": true,
+      "images": ["PL-004-1.jpg"]
+    },
+    {
+      "id": "PL-005",
+      "name": "Syngonium",
+      "category": "plants/indoor",
+      "price": 99,
+      "priceBand": "under-199",
+      "size": "small",
+      "light": "low",
+      "water": "medium",
+      "care": "easy",
+      "petSafe": false,
+      "bestFor": ["bedroom", "office"],
+      "tags": ["budget-pick", "gift"],
+      "inStock": true,
+      "images": ["PL-005-1.jpg"]
+    },
+    {
+      "id": "PL-006",
+      "name": "Banyan Bonsai",
+      "category": "plants/bonsai",
+      "price": 1999,
+      "priceBand": "1000-plus",
+      "size": "medium",
+      "light": "bright",
+      "water": "medium",
+      "care": "expert",
+      "petSafe": false,
+      "bestFor": ["living-room", "office"],
+      "tags": ["premium", "gift"],
+      "inStock": true,
+      "images": ["PL-006-1.jpg"]
+    },
+    {
+      "id": "PT-001",
+      "name": "Plastic Pot",
+      "category": "pots/plastic",
+      "price": 79,
+      "priceBand": "under-199",
+      "size": "small",
+      "tags": ["budget-pick"],
+      "inStock": true,
+      "images": ["PT-001-1.jpg"]
+    },
+
+    {
+      "id": "SO-001",
+      "name": "Potting Mix (placeholder)",
+      "category": "soil/potting-mix",
+      "price": null,
+      "needsReview": true,
+      "inStock": false,
+      "images": []
+    },
+    {
+      "id": "SD-001",
+      "name": "Seeds (placeholder)",
+      "category": "seeds/flower",
+      "price": null,
+      "needsReview": true,
+      "inStock": false,
+      "images": []
+    },
+    {
+      "id": "TL-001",
+      "name": "Hand Tool Set (placeholder)",
+      "category": "tools/hand-tools",
+      "price": null,
+      "needsReview": true,
+      "inStock": false,
+      "images": []
+    }
+  ],
+
+  "services": [
+    {
+      "id": "SV-001",
+      "name": "Vertical Plant Wall",
+      "category": "services/vertical-walls",
+      "pricing": { "from": 450, "unit": "per sq.ft" },
+      "tags": ["high-ticket"]
+    },
+    {
+      "id": "SV-002",
+      "name": "Site Consultation",
+      "category": "services/custom-design",
+      "pricing": { "from": 2000, "unit": "flat", "note": "adjusted against project cost" }
+    },
+    {
+      "id": "SV-003",
+      "name": "Concept Design",
+      "category": "services/custom-design",
+      "pricing": { "from": 25, "to": 80, "unit": "per sq.ft" }
+    },
+    {
+      "id": "SV-004",
+      "name": "Garden Maintenance",
+      "category": "services/gardening",
+      "pricing": { "from": 3, "to": 10, "unit": "per sq.ft per month" }
+    }
+  ]
+}
