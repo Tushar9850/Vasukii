@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, Suspense, lazy } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Nav from "./components/Nav.jsx";
 import { LangProvider } from "./i18n.jsx";
@@ -10,6 +10,8 @@ import Shop from "./pages/Shop.jsx";
 import PlantWalls from "./pages/PlantWalls.jsx";
 import Blog from "./pages/Blog.jsx";
 
+const AdminApp = lazy(() => import("./admin/AdminApp.jsx")); // separate chunk: never loaded for shoppers
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -19,6 +21,14 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-emerald-950 p-8 text-stone-300">Loading admin…</div>}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
   return (
     <LangProvider>
     <div className="min-h-screen w-full bg-emerald-950 text-stone-50">

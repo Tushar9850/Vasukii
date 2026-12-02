@@ -2,106 +2,18 @@
   "meta": {
     "brand": "Vasukii",
     "currency": "INR",
+    "version": 2,
     "notes": [
-      "Single source of truth for the Shop. src/data.js reads products and categories from this file.",
-      "Product fields (name, price, tint, blurb, image, badge, size etc.) are unchanged from the previous data.js.",
-      "attrs is new, structured care data for future filters and the admin page. Shop does not display it yet.",
-      "attrs.petSafe = null means not yet verified. Fill in before using it in any filter.",
-      "attrs values are general plant knowledge. Please verify against your nursery vendors."
-    ],
-    "attrValues": {
-      "light": [
-        "low",
-        "medium",
-        "bright"
-      ],
-      "water": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "care": [
-        "easy",
-        "moderate",
-        "expert"
-      ],
-      "bestFor": [
-        "balcony",
-        "bedroom",
-        "office",
-        "living-room",
-        "kitchen",
-        "garden"
-      ]
-    }
+      "Static copy of the catalogue. Used by the shop until Firebase is configured, and as the seed for the admin 'Import existing products' button.",
+      "Original display fields are preserved. New fields: slug, type, categorySlug, subcategorySlug, commonName, botanicalName, hindiNames, synonyms, tags, attrs, status, stock, available, featured, isNew, seasonal.",
+      "attrs are provisional horticultural suggestions (attrsVerified=false). Confirm them in the admin panel.",
+      "Pet safety is never inferred: only the owner-provided top-level petSafe value is used."
+    ]
   },
-  "categories": [
-    {
-      "name": "Fragrance & Aromatic",
-      "prefix": "FR",
-      "group": "plants"
-    },
-    {
-      "name": "Lucky & Vastu",
-      "prefix": "LV",
-      "group": "plants"
-    },
-    {
-      "name": "Medicinal & Herbal",
-      "prefix": "MD",
-      "group": "plants"
-    },
-    {
-      "name": "Indoor & Air-Purifying",
-      "prefix": "IN",
-      "group": "plants"
-    },
-    {
-      "name": "Flowering Ornamental",
-      "prefix": "FL",
-      "group": "plants"
-    },
-    {
-      "name": "Fruit Plants",
-      "prefix": "FT",
-      "group": "plants"
-    },
-    {
-      "name": "Cacti, Succulents & Bonsai",
-      "prefix": "CS",
-      "group": "plants"
-    },
-    {
-      "name": "Pots",
-      "prefix": "PT",
-      "group": "pots"
-    },
-    {
-      "name": "Soil & Fertilizers",
-      "prefix": "SO",
-      "group": "soil"
-    },
-    {
-      "name": "Seeds & Bulbs",
-      "prefix": "SD",
-      "group": "seeds"
-    },
-    {
-      "name": "Garden Tools",
-      "prefix": "TL",
-      "group": "tools"
-    },
-    {
-      "name": "Combos",
-      "prefix": "CB",
-      "group": "combos"
-    }
-  ],
   "products": [
     {
       "id": "FR-001",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Flowering Plants",
       "name": "Mogra (Arabian Jasmine)",
       "price": "₹299",
       "tint": "#E8E6D9",
@@ -110,152 +22,391 @@
       "water": "Regular, avoid waterlogging",
       "petSafe": true,
       "level": "Intermediate",
+      "slug": "mogra-arabian-jasmine",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "flowering-shrubs",
+      "commonName": "Mogra",
+      "botanicalName": "Jasminum sambac",
+      "hindiNames": [
+        "mogra",
+        "मोगरा"
+      ],
+      "synonyms": [
+        "arabian jasmine",
+        "jasmine",
+        "motia"
+      ],
+      "tags": [
+        "fragrant",
+        "puja",
+        "traditional"
+      ],
+      "priceNum": 299,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "balcony",
           "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-002",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Flowering Plants",
       "name": "Raat ki Rani (Cestrum nocturnum)",
       "price": "₹279",
       "tint": "#D8D6C2",
       "blurb": "Night-blooming shrub that fills the whole garden with fragrance after dusk.",
+      "slug": "raat-ki-rani-cestrum-nocturnum",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "flowering-shrubs",
+      "commonName": "Raat ki Rani",
+      "botanicalName": "Cestrum nocturnum",
+      "hindiNames": [
+        "raat ki rani",
+        "raat rani"
+      ],
+      "synonyms": [
+        "night queen",
+        "lady of the night"
+      ],
+      "tags": [
+        "fragrant"
+      ],
+      "priceNum": 279,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-003",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Flowering Plants",
       "name": "Champa (Plumeria)",
       "price": "₹449",
       "tint": "#F2D9B8",
       "blurb": "Fragrant five-petal blooms on a hardy, low-maintenance flowering tree.",
+      "slug": "champa-plumeria",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "perennial-flowering-plants",
+      "commonName": "Champa",
+      "botanicalName": "Plumeria spp.",
+      "hindiNames": [
+        "champa",
+        "चंपा"
+      ],
+      "synonyms": [
+        "plumeria",
+        "frangipani",
+        "temple tree"
+      ],
+      "tags": [
+        "fragrant",
+        "puja",
+        "traditional"
+      ],
+      "priceNum": 449,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "tree",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-004",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Climbers & Creepers",
       "name": "Madhumalti (Rangoon Creeper)",
       "price": "₹329",
       "tint": "#E7A9C4",
       "blurb": "Fast-growing fragrant climber — flowers shift from white to pink to red.",
+      "slug": "madhumalti-rangoon-creeper",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "climbers-creepers",
+      "subcategorySlug": "flowering-climbers",
+      "commonName": "Madhumalti",
+      "botanicalName": "Combretum indicum",
+      "hindiNames": [
+        "madhumalti",
+        "madhu malti"
+      ],
+      "synonyms": [
+        "rangoon creeper",
+        "quisqualis"
+      ],
+      "tags": [
+        "fragrant"
+      ],
+      "priceNum": 329,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "climbing",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-005",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Flowering Plants",
       "name": "Desi & English Roses (Gulab)",
       "price": "₹249",
       "tint": "#D95D6B",
       "blurb": "Classic garden roses in desi and English varieties, sold as budded saplings.",
+      "slug": "desi-and-english-roses-gulab",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "flowering-shrubs",
+      "commonName": "Desi & English Roses",
+      "botanicalName": "Rosa spp.",
+      "hindiNames": [
+        "gulab",
+        "गुलाब"
+      ],
+      "synonyms": [
+        "rose",
+        "roses",
+        "desi rose",
+        "english rose"
+      ],
+      "tags": [
+        "fragrant"
+      ],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-006",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Flowering Plants",
       "name": "Parijat (Night-flowering Jasmine)",
       "price": "₹399",
       "tint": "#EFE4D0",
       "blurb": "Sacred flowering tree — soft orange-white blooms that drop fragrant at dawn.",
+      "slug": "parijat-night-flowering-jasmine",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "flowering-shrubs",
+      "commonName": "Parijat",
+      "botanicalName": "Nyctanthes arbor-tristis",
+      "hindiNames": [
+        "parijat",
+        "harsingar",
+        "shiuli",
+        "हरसिंगार"
+      ],
+      "synonyms": [
+        "coral jasmine",
+        "night flowering jasmine"
+      ],
+      "tags": [
+        "fragrant",
+        "puja",
+        "traditional"
+      ],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
           "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-007",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Outdoor & Garden Plants",
       "name": "Kewra",
       "price": "₹549",
       "tint": "#6FA97A",
       "blurb": "Screw pine valued for its intensely fragrant flowers, used in perfumery and food.",
+      "slug": "kewra",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "outdoor-garden-plants",
+      "subcategorySlug": "garden-plants",
+      "commonName": "Kewra",
+      "botanicalName": "Pandanus odorifer",
+      "hindiNames": [
+        "kewra",
+        "kewda",
+        "kevda"
+      ],
+      "synonyms": [
+        "screw pine",
+        "pandanus"
+      ],
+      "tags": [
+        "fragrant"
+      ],
+      "priceNum": 549,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "high",
-        "care": "moderate",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun",
+          "partial-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "frequent",
+        "growthHabit": "bushy",
+        "placement": [
           "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FR-008",
-      "group": "plants",
-      "category": "Fragrance & Aromatic",
+      "category": "Herbs & Kitchen Garden",
       "name": "Aromatic Herb Combo (Rosemary, Lemongrass, Mint)",
       "price": "₹399",
       "tint": "#5FA35F",
       "blurb": "Three kitchen-friendly aromatic herbs in one set — rosemary, lemongrass and pudina.",
+      "slug": "aromatic-herb-combo-rosemary-lemongrass-mint",
+      "type": "plant",
+      "legacyCategory": "Fragrance & Aromatic",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "aromatic-herbs",
+      "commonName": "Aromatic Herb Combo",
+      "botanicalName": "",
+      "hindiNames": [
+        "pudina"
+      ],
+      "synonyms": [
+        "herb combo",
+        "herb set"
+      ],
+      "tags": [
+        "kitchen-garden",
+        "herbs",
+        "gifting"
+      ],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
-          "kitchen",
+        "environment": "both",
+        "sunlight": [
+          "full-sun",
+          "partial-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-001",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Indoor Plants",
       "name": "Lucky Bamboo",
       "price": "₹249",
       "tint": "#6FAE5C",
@@ -264,22 +415,51 @@
       "water": "Change water weekly",
       "petSafe": false,
       "level": "Beginner",
+      "slug": "lucky-bamboo",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "Lucky Bamboo",
+      "botanicalName": "Dracaena sanderiana",
+      "hindiNames": [],
+      "synonyms": [
+        "bamboo plant",
+        "ribbon dracaena"
+      ],
+      "tags": [
+        "beginner",
+        "lucky",
+        "vastu",
+        "gifting"
+      ],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "indoor",
+        "sunlight": [
+          "low-light",
+          "indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "upright",
+        "placement": [
+          "desk",
           "office",
-          "living-room",
-          "bedroom"
+          "living-room"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-002",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Indoor Plants",
       "name": "Money Plant",
       "price": "₹149",
       "tint": "#3FAE6B",
@@ -290,41 +470,108 @@
       "petSafe": false,
       "badge": "Bestseller",
       "level": "Beginner",
+      "slug": "money-plant",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "Money Plant",
+      "botanicalName": "Epipremnum aureum",
+      "hindiNames": [
+        "मनी प्लांट"
+      ],
+      "synonyms": [
+        "pothos",
+        "golden pothos",
+        "devil's ivy",
+        "devils ivy",
+        "epipremnum"
+      ],
+      "tags": [
+        "beginner",
+        "low-maintenance",
+        "lucky",
+        "vastu",
+        "gifting"
+      ],
+      "priceNum": 149,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "low-light",
+          "indirect",
+          "bright-indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "climbing",
+        "placement": [
           "bedroom",
+          "living-room",
           "office",
-          "living-room"
+          "desk"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-003",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Succulents & Cacti",
       "name": "Jade Plant (Crassula ovata)",
       "price": "₹229",
       "tint": "#4E9B6B",
       "blurb": "Thick, coin-shaped leaves — a popular succulent gift for good luck and prosperity.",
+      "slug": "jade-plant-crassula-ovata",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "succulents-cacti",
+      "subcategorySlug": "succulents",
+      "commonName": "Jade Plant",
+      "botanicalName": "Crassula ovata",
+      "hindiNames": [],
+      "synonyms": [
+        "jade",
+        "crassula",
+        "friendship tree"
+      ],
+      "tags": [
+        "lucky",
+        "gifting",
+        "low-maintenance"
+      ],
+      "priceNum": 229,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect",
+          "partial-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "bushy",
+        "placement": [
+          "desk",
           "office",
           "living-room"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-004",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Herbs & Kitchen Garden",
       "name": "Tulsi (Holy Basil)",
       "price": "₹149",
       "tint": "#5C8A4A",
@@ -333,41 +580,103 @@
       "water": "Daily in summer",
       "petSafe": true,
       "level": "Beginner",
+      "slug": "tulsi-holy-basil",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "traditional-herbs",
+      "commonName": "Tulsi",
+      "botanicalName": "Ocimum tenuiflorum",
+      "hindiNames": [
+        "tulsi",
+        "तुलसी"
+      ],
+      "synonyms": [
+        "holy basil",
+        "ocimum sanctum",
+        "tulasi"
+      ],
+      "tags": [
+        "puja",
+        "traditional",
+        "vastu",
+        "beginner"
+      ],
+      "priceNum": 149,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "frequent",
+        "growthHabit": "bushy",
+        "placement": [
           "balcony",
-          "garden",
-          "kitchen"
+          "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-005",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Outdoor & Garden Plants",
       "name": "Shami Plant (Prosopis cineraria)",
       "price": "₹349",
       "tint": "#7A9463",
       "blurb": "Traditionally kept for its auspicious significance, especially around Dussehra.",
+      "slug": "shami-plant-prosopis-cineraria",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "outdoor-garden-plants",
+      "subcategorySlug": "landscape-plants",
+      "commonName": "Shami Plant",
+      "botanicalName": "Prosopis cineraria",
+      "hindiNames": [
+        "shami",
+        "शमी"
+      ],
+      "synonyms": [
+        "khejri",
+        "jand",
+        "ghaf"
+      ],
+      "tags": [
+        "traditional",
+        "puja",
+        "vastu"
+      ],
+      "priceNum": 349,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "tree",
+        "placement": [
           "garden",
-          "balcony"
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-006",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Indoor Plants",
       "name": "Snake Plant",
       "price": "₹349",
       "tint": "#2E7D4F",
@@ -378,22 +687,56 @@
       "petSafe": false,
       "badge": "Bestseller",
       "level": "Beginner",
+      "slug": "snake-plant",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "Snake Plant",
+      "botanicalName": "Dracaena trifasciata",
+      "hindiNames": [
+        "स्नेक प्लांट"
+      ],
+      "synonyms": [
+        "sansevieria",
+        "sansevieria trifasciata",
+        "mother-in-law's tongue",
+        "mother in law tongue"
+      ],
+      "tags": [
+        "beginner",
+        "low-maintenance",
+        "vastu"
+      ],
+      "priceNum": 349,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "low-light",
+          "indirect",
+          "bright-indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "upright",
+        "placement": [
           "bedroom",
           "living-room",
-          "office"
+          "office",
+          "desk"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "LV-007",
-      "group": "plants",
-      "category": "Lucky & Vastu",
+      "category": "Palms & Tropical Plants",
       "name": "Areca Palm",
       "price": "₹299",
       "tint": "#4CA35A",
@@ -404,21 +747,48 @@
       "petSafe": true,
       "level": "Intermediate",
       "size": "2.5–3 ft, 6-inch pot",
+      "slug": "areca-palm",
+      "type": "plant",
+      "legacyCategory": "Lucky & Vastu",
+      "categorySlug": "palms-tropical-plants",
+      "subcategorySlug": "indoor-palms",
+      "commonName": "Areca Palm",
+      "botanicalName": "Dypsis lutescens",
+      "hindiNames": [],
+      "synonyms": [
+        "areca",
+        "golden cane palm",
+        "butterfly palm",
+        "yellow palm"
+      ],
+      "tags": [
+        "statement"
+      ],
+      "priceNum": 299,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "upright",
+        "placement": [
           "living-room",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-001",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Succulents & Cacti",
       "name": "Aloe Vera",
       "price": "₹179",
       "tint": "#79B978",
@@ -429,156 +799,392 @@
       "petSafe": false,
       "badge": "Bestseller",
       "level": "Beginner",
+      "slug": "aloe-vera",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "succulents-cacti",
+      "subcategorySlug": "succulents",
+      "commonName": "Aloe Vera",
+      "botanicalName": "Aloe vera",
+      "hindiNames": [
+        "ghritkumari",
+        "ghikuwar",
+        "एलोवेरा",
+        "घृतकुमारी"
+      ],
+      "synonyms": [
+        "aloe",
+        "aloevera",
+        "aloe barbadensis"
+      ],
+      "tags": [
+        "beginner",
+        "low-maintenance"
+      ],
+      "priceNum": 179,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect",
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "compact",
+        "placement": [
           "balcony",
-          "kitchen",
-          "living-room"
+          "living-room",
+          "desk"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-002",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Outdoor & Garden Plants",
       "name": "Neem Tree (Azadirachta indica)",
       "price": "₹399",
       "tint": "#5A8352",
       "blurb": "Hardy medicinal tree, leaves and bark long used in traditional home remedies.",
+      "slug": "neem-tree-azadirachta-indica",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "outdoor-garden-plants",
+      "subcategorySlug": "landscape-plants",
+      "commonName": "Neem Tree",
+      "botanicalName": "Azadirachta indica",
+      "hindiNames": [
+        "neem",
+        "नीम"
+      ],
+      "synonyms": [
+        "margosa",
+        "indian lilac"
+      ],
+      "tags": [
+        "traditional"
+      ],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "tree",
+        "placement": [
+          "garden",
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-003",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Climbers & Creepers",
       "name": "Giloy (Tinospora cordifolia)",
       "price": "₹249",
       "tint": "#6B8F4E",
       "blurb": "Climbing medicinal vine, commonly grown at home for immunity-boosting use.",
+      "slug": "giloy-tinospora-cordifolia",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "climbers-creepers",
+      "subcategorySlug": "foliage-climbers",
+      "commonName": "Giloy",
+      "botanicalName": "Tinospora cordifolia",
+      "hindiNames": [
+        "giloy",
+        "गिलोय"
+      ],
+      "synonyms": [
+        "guduchi",
+        "heart-leaved moonseed"
+      ],
+      "tags": [
+        "traditional"
+      ],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun",
+          "partial-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "climbing",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-004",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Herbs & Kitchen Garden",
       "name": "Curry Patta (Kadi Patta / Sweet Neem)",
       "price": "₹229",
       "tint": "#4F7A3E",
       "blurb": "Everyday kitchen herb — fresh curry leaves right off your own balcony plant.",
+      "slug": "curry-patta-kadi-patta-sweet-neem",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "culinary-herbs",
+      "commonName": "Curry Patta",
+      "botanicalName": "Murraya koenigii",
+      "hindiNames": [
+        "curry patta",
+        "kadi patta",
+        "kari patta",
+        "meetha neem"
+      ],
+      "synonyms": [
+        "curry leaf",
+        "curry leaf plant",
+        "sweet neem"
+      ],
+      "tags": [
+        "kitchen-garden"
+      ],
+      "priceNum": 229,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
-          "kitchen",
-          "balcony",
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
+          "garden",
+          "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-005",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Herbs & Kitchen Garden",
       "name": "Ashwagandha",
       "price": "₹279",
       "tint": "#8A9A6E",
       "blurb": "Compact medicinal shrub, easy to grow in a sunny spot with well-drained soil.",
+      "slug": "ashwagandha",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "traditional-herbs",
+      "commonName": "Ashwagandha",
+      "botanicalName": "Withania somnifera",
+      "hindiNames": [
+        "ashwagandha",
+        "asgandh"
+      ],
+      "synonyms": [
+        "winter cherry",
+        "indian ginseng"
+      ],
+      "tags": [
+        "traditional"
+      ],
+      "priceNum": 279,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "moderate",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "low",
+        "growthHabit": "bushy",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-006",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Herbs & Kitchen Garden",
       "name": "Brahmi",
       "price": "₹199",
       "tint": "#6FA97A",
       "blurb": "Low, spreading herb used in traditional medicine — thrives in moist soil.",
+      "slug": "brahmi",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "traditional-herbs",
+      "commonName": "Brahmi",
+      "botanicalName": "Bacopa monnieri",
+      "hindiNames": [
+        "brahmi",
+        "ब्राह्मी"
+      ],
+      "synonyms": [
+        "bacopa",
+        "water hyssop"
+      ],
+      "tags": [
+        "traditional"
+      ],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "medium",
-        "water": "high",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "partial-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "frequent",
+        "growthHabit": "creeping",
+        "placement": [
           "balcony",
           "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-007",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Herbs & Kitchen Garden",
       "name": "Ajwain Plant (Carom Plant)",
       "price": "₹199",
       "tint": "#7B9E5E",
       "blurb": "Aromatic kitchen-medicinal herb with thick, fleshy, pungent leaves.",
+      "slug": "ajwain-plant-carom-plant",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "culinary-herbs",
+      "commonName": "Ajwain Plant",
+      "botanicalName": "Plectranthus amboinicus",
+      "hindiNames": [
+        "ajwain",
+        "ajwain patta"
+      ],
+      "synonyms": [
+        "carom plant",
+        "indian borage",
+        "cuban oregano"
+      ],
+      "tags": [
+        "kitchen-garden"
+      ],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
-          "kitchen",
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect",
+          "partial-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "bushy",
+        "placement": [
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "MD-008",
-      "group": "plants",
-      "category": "Medicinal & Herbal",
+      "category": "Herbs & Kitchen Garden",
       "name": "Tulsi (Medicinal Variety)",
       "price": "₹149",
       "tint": "#5C8A4A",
       "blurb": "Ram / Shyama Tulsi grown for its medicinal and immunity-supporting properties.",
+      "slug": "tulsi-medicinal-variety",
+      "type": "plant",
+      "legacyCategory": "Medicinal & Herbal",
+      "categorySlug": "herbs-kitchen-garden",
+      "subcategorySlug": "traditional-herbs",
+      "commonName": "Tulsi",
+      "botanicalName": "Ocimum tenuiflorum",
+      "hindiNames": [
+        "tulsi",
+        "तुलसी"
+      ],
+      "synonyms": [
+        "holy basil",
+        "ocimum sanctum",
+        "tulasi"
+      ],
+      "tags": [
+        "puja",
+        "traditional",
+        "vastu"
+      ],
+      "priceNum": 149,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "frequent",
+        "growthHabit": "bushy",
+        "placement": [
           "balcony",
-          "garden",
-          "kitchen"
+          "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-001",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "Peace Lily",
       "price": "₹399",
       "tint": "#3D8B5F",
@@ -588,22 +1194,48 @@
       "water": "Weekly (droops when thirsty)",
       "petSafe": false,
       "level": "Beginner",
+      "slug": "peace-lily",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "indoor-flowering-plants",
+      "commonName": "Peace Lily",
+      "botanicalName": "Spathiphyllum spp.",
+      "hindiNames": [],
+      "synonyms": [
+        "spathiphyllum",
+        "white sails"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "indoor",
+        "sunlight": [
+          "low-light",
+          "indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "bedroom",
           "living-room",
           "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-002",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "Spider Plant",
       "price": "₹189",
       "tint": "#4E9B5C",
@@ -612,22 +1244,51 @@
       "water": "Weekly",
       "petSafe": true,
       "level": "Beginner",
+      "slug": "spider-plant",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "hanging-plants",
+      "commonName": "Spider Plant",
+      "botanicalName": "Chlorophytum comosum",
+      "hindiNames": [],
+      "synonyms": [
+        "chlorophytum",
+        "ribbon plant",
+        "airplane plant"
+      ],
+      "tags": [
+        "beginner",
+        "hanging"
+      ],
+      "priceNum": 189,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "medium",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "indirect",
+          "bright-indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "hanging",
+        "placement": [
           "bedroom",
-          "kitchen",
-          "office"
+          "office",
+          "desk",
+          "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-003",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "ZZ Plant",
       "price": "₹499",
       "tint": "#25573B",
@@ -637,100 +1298,237 @@
       "water": "Every 2–3 weeks",
       "petSafe": false,
       "level": "Beginner",
+      "slug": "zz-plant",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "ZZ Plant",
+      "botanicalName": "Zamioculcas zamiifolia",
+      "hindiNames": [],
+      "synonyms": [
+        "zz",
+        "zamioculcas",
+        "zanzibar gem",
+        "eternity plant"
+      ],
+      "tags": [
+        "beginner",
+        "low-maintenance"
+      ],
+      "priceNum": 499,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "indoor",
+        "sunlight": [
+          "low-light",
+          "indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "upright",
+        "placement": [
           "office",
           "bedroom",
           "living-room"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-004",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "Ficus Elastica (Rubber Plant)",
       "price": "₹199",
       "tint": "#2F6B45",
       "blurb": "Broad glossy leaves, grows into a striking statement plant over time.",
       "size": "5-inch pot",
+      "slug": "ficus-elastica-rubber-plant",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "large-indoor-plants",
+      "commonName": "Ficus Elastica",
+      "botanicalName": "Ficus elastica",
+      "hindiNames": [],
+      "synonyms": [
+        "rubber plant",
+        "rubber tree",
+        "rubber fig",
+        "india rubber plant"
+      ],
+      "tags": [
+        "statement"
+      ],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "medium",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "upright",
+        "placement": [
           "living-room",
           "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-005",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "Aglaonema (Chinese Evergreen)",
       "price": "₹379",
       "tint": "#6E9E5E",
       "blurb": "Patterned foliage in reds and greens, thrives in low indoor light.",
+      "slug": "aglaonema-chinese-evergreen",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "Aglaonema",
+      "botanicalName": "Aglaonema spp.",
+      "hindiNames": [],
+      "synonyms": [
+        "chinese evergreen",
+        "aglonema"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "priceNum": 379,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "indoor",
+        "sunlight": [
+          "low-light",
+          "indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "bedroom",
-          "office",
-          "living-room"
+          "living-room",
+          "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-006",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "Dracaena (Golden / Rikki)",
       "price": "₹349",
       "tint": "#4A7A4A",
       "blurb": "Upright, sculptural foliage plant that tolerates low light and neglect.",
+      "slug": "dracaena-golden-rikki",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "Dracaena",
+      "botanicalName": "Dracaena spp.",
+      "hindiNames": [],
+      "synonyms": [
+        "dracaena"
+      ],
+      "tags": [],
+      "priceNum": 349,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "medium",
-        "water": "low",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "indirect",
+          "bright-indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "upright",
+        "placement": [
           "living-room",
           "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "IN-007",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Outdoor & Garden Plants",
       "name": "Table Kamini",
       "price": "₹329",
       "tint": "#5A8B5A",
       "blurb": "Compact tabletop version of Kamini — small white flowers, mild fragrance.",
+      "slug": "table-kamini",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "outdoor-garden-plants",
+      "subcategorySlug": "ornamental-plants",
+      "commonName": "Table Kamini",
+      "botanicalName": "Murraya paniculata",
+      "hindiNames": [
+        "kamini",
+        "table kamini"
+      ],
+      "synonyms": [
+        "murraya",
+        "orange jasmine",
+        "kamini",
+        "mock orange"
+      ],
+      "tags": [
+        "fragrant"
+      ],
+      "priceNum": 329,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "medium",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": null,
-        "bestFor": [
-          "living-room",
-          "office"
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect",
+          "partial-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "compact",
+        "placement": [
+          "desk",
+          "balcony",
+          "living-room"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-001",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Flowering Plants",
       "name": "Hibiscus (Gudhal — Local & Hybrid)",
       "price": "₹279",
       "tint": "#D8465C",
@@ -739,40 +1537,98 @@
       "water": "Regular",
       "petSafe": true,
       "level": "Beginner",
+      "slug": "hibiscus-gudhal-local-and-hybrid",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "flowering-shrubs",
+      "commonName": "Hibiscus",
+      "botanicalName": "Hibiscus rosa-sinensis",
+      "hindiNames": [
+        "gudhal",
+        "jaswand",
+        "गुड़हल"
+      ],
+      "synonyms": [
+        "china rose",
+        "shoe flower",
+        "hibiscus"
+      ],
+      "tags": [
+        "puja",
+        "traditional",
+        "beginner"
+      ],
+      "priceNum": 279,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-002",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Climbers & Creepers",
       "name": "Bougainvillea",
       "price": "₹249",
       "tint": "#C64B8A",
       "blurb": "Vigorous flowering climber, covers walls and gates in bright papery bracts.",
+      "slug": "bougainvillea",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "climbers-creepers",
+      "subcategorySlug": "flowering-climbers",
+      "commonName": "Bougainvillea",
+      "botanicalName": "Bougainvillea spp.",
+      "hindiNames": [
+        "booganvillia"
+      ],
+      "synonyms": [
+        "paper flower"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "climbing",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-003",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Succulents & Cacti",
       "name": "Adenium (Desert Rose)",
       "price": "₹399",
       "tint": "#D9647C",
@@ -781,548 +1637,1387 @@
       "water": "Sparingly",
       "petSafe": false,
       "level": "Intermediate",
+      "slug": "adenium-desert-rose",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "succulents-cacti",
+      "subcategorySlug": "succulents",
+      "commonName": "Adenium",
+      "botanicalName": "Adenium obesum",
+      "hindiNames": [],
+      "synonyms": [
+        "desert rose",
+        "adenium",
+        "impala lily"
+      ],
+      "tags": [
+        "flowering"
+      ],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "moderate",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "low",
+        "growthHabit": "compact",
+        "placement": [
           "balcony",
           "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-004",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Flowering Plants",
       "name": "Marigold (Gainda — Seasonal)",
       "price": "₹99",
       "tint": "#E8A93C",
       "blurb": "Cheerful seasonal bedding flower, quick to bloom and easy for beginners.",
+      "slug": "marigold-gainda-seasonal",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "seasonal-flowering-plants",
+      "commonName": "Marigold",
+      "botanicalName": "Tagetes spp.",
+      "hindiNames": [
+        "gainda",
+        "genda",
+        "गेंदा"
+      ],
+      "synonyms": [
+        "tagetes"
+      ],
+      "tags": [
+        "seasonal",
+        "puja",
+        "beginner"
+      ],
+      "priceNum": 99,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": true,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-005",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Flowering Plants",
       "name": "Petunia (Seasonal)",
       "price": "₹119",
       "tint": "#C25B9E",
       "blurb": "Compact seasonal flowering plant, great for pots, railings and hanging baskets.",
+      "slug": "petunia-seasonal",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "seasonal-flowering-plants",
+      "commonName": "Petunia",
+      "botanicalName": "Petunia spp.",
+      "hindiNames": [],
+      "synonyms": [
+        "petunia"
+      ],
+      "tags": [
+        "seasonal"
+      ],
+      "priceNum": 119,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": true,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
           "balcony",
           "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-006",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Flowering Plants",
       "name": "Dahlia (Seasonal)",
       "price": "₹199",
       "tint": "#D9536B",
       "blurb": "Show-stopping layered blooms in winter — grown from tubers each season.",
+      "slug": "dahlia-seasonal",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "seasonal-flowering-plants",
+      "commonName": "Dahlia",
+      "botanicalName": "Dahlia spp.",
+      "hindiNames": [],
+      "synonyms": [
+        "dahlia"
+      ],
+      "tags": [
+        "seasonal"
+      ],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": true,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": false,
-        "bestFor": [
-          "garden",
-          "balcony"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "bushy",
+        "placement": [
+          "garden"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FL-007",
-      "group": "plants",
-      "category": "Flowering Ornamental",
+      "category": "Flowering Plants",
       "name": "Salvia",
       "price": "₹129",
       "tint": "#7A5CA6",
       "blurb": "Tall flower spikes that draw butterflies and bees, blooms through the season.",
+      "slug": "salvia",
+      "type": "plant",
+      "legacyCategory": "Flowering Ornamental",
+      "categorySlug": "flowering-plants",
+      "subcategorySlug": "seasonal-flowering-plants",
+      "commonName": "Salvia",
+      "botanicalName": "Salvia splendens",
+      "hindiNames": [],
+      "synonyms": [
+        "scarlet sage"
+      ],
+      "tags": [],
+      "priceNum": 129,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "upright",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-001",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Mango (Dussehri / Langra / Chausa / Amrapali)",
       "price": "₹499",
       "tint": "#8CA33E",
       "blurb": "Grafted saplings of Lucknow's own favourite mango varieties.",
+      "slug": "mango-dussehri-langra-chausa-amrapali",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "fruit-trees",
+      "commonName": "Mango",
+      "botanicalName": "Mangifera indica",
+      "hindiNames": [
+        "aam",
+        "आम"
+      ],
+      "synonyms": [
+        "aam"
+      ],
+      "tags": [],
+      "priceNum": 499,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": null,
-        "bestFor": [
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
+          "garden",
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-002",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Guava (Allahabadi Safeda)",
       "price": "₹399",
       "tint": "#7BA75E",
       "blurb": "Reliable, fast-fruiting guava variety — grows well in home garden conditions.",
+      "slug": "guava-allahabadi-safeda",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "fruit-trees",
+      "commonName": "Guava",
+      "botanicalName": "Psidium guajava",
+      "hindiNames": [
+        "amrud",
+        "अमरूद"
+      ],
+      "synonyms": [
+        "guava"
+      ],
+      "tags": [],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": true,
-        "bestFor": [
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
+          "garden",
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-003",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Citrus (Lemon & Kinnow/Narangi)",
       "price": "₹349",
       "tint": "#B7C24A",
       "blurb": "Compact citrus saplings, good for pots — fragrant flowers, home-grown fruit.",
+      "slug": "citrus-lemon-and-kinnow-narangi",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "citrus-plants",
+      "commonName": "Citrus",
+      "botanicalName": "Citrus spp.",
+      "hindiNames": [
+        "nimbu",
+        "narangi",
+        "नींबू"
+      ],
+      "synonyms": [
+        "lemon",
+        "kinnow",
+        "orange",
+        "citrus"
+      ],
+      "tags": [],
+      "priceNum": 349,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-004",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Pomegranate (Anar)",
       "price": "₹449",
       "tint": "#B23B4A",
       "blurb": "Ornamental flowers followed by fruit — does well in Lucknow's summer heat.",
+      "slug": "pomegranate-anar",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "fruit-plants",
+      "commonName": "Pomegranate",
+      "botanicalName": "Punica granatum",
+      "hindiNames": [
+        "anar",
+        "अनार"
+      ],
+      "synonyms": [
+        "pomegranate"
+      ],
+      "tags": [],
+      "priceNum": 449,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "bushy",
+        "placement": [
           "garden",
           "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-005",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Chikoo (Sapodilla)",
       "price": "₹499",
       "tint": "#8A6A45",
       "blurb": "Slow but steady fruiting tree, sweet brown-fleshed fruit once established.",
+      "slug": "chikoo-sapodilla",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "tropical-fruit-plants",
+      "commonName": "Chikoo",
+      "botanicalName": "Manilkara zapota",
+      "hindiNames": [
+        "chikoo",
+        "chiku"
+      ],
+      "synonyms": [
+        "sapodilla",
+        "sapota",
+        "chiku"
+      ],
+      "tags": [],
+      "priceNum": 499,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": null,
-        "bestFor": [
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
+          "garden",
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-006",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Papaya & Jackfruit (Kathal)",
       "price": "₹299",
       "tint": "#7EA33E",
       "blurb": "Fast-growing papaya paired with jackfruit sapling for a bigger garden.",
+      "slug": "papaya-and-jackfruit-kathal",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "tropical-fruit-plants",
+      "commonName": "Papaya & Jackfruit",
+      "botanicalName": "Carica papaya / Artocarpus heterophyllus",
+      "hindiNames": [
+        "papita",
+        "kathal"
+      ],
+      "synonyms": [
+        "papaya",
+        "jackfruit"
+      ],
+      "tags": [],
+      "priceNum": 299,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "moderate",
-        "petSafe": null,
-        "bestFor": [
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "moderate",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
+          "garden",
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "FT-007",
-      "group": "plants",
-      "category": "Fruit Plants",
+      "category": "Fruit Plants & Trees",
       "name": "Amla & Ber (Jujube)",
       "price": "₹349",
       "tint": "#6F8F45",
       "blurb": "Two hardy, low-maintenance desi fruit trees suited to local conditions.",
+      "slug": "amla-and-ber-jujube",
+      "type": "plant",
+      "legacyCategory": "Fruit Plants",
+      "categorySlug": "fruit-plants-trees",
+      "subcategorySlug": "fruit-trees",
+      "commonName": "Amla & Ber",
+      "botanicalName": "Phyllanthus emblica / Ziziphus mauritiana",
+      "hindiNames": [
+        "amla",
+        "ber",
+        "आंवला"
+      ],
+      "synonyms": [
+        "indian gooseberry",
+        "jujube"
+      ],
+      "tags": [],
+      "priceNum": 349,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
-          "garden"
+        "environment": "outdoor",
+        "sunlight": [
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "tree",
+        "placement": [
+          "garden",
+          "outdoor-space"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "CS-001",
-      "group": "plants",
-      "category": "Cacti, Succulents & Bonsai",
+      "category": "Succulents & Cacti",
       "name": "Succulent Mix (Echeveria, Haworthia, Sedum)",
       "price": "₹149",
       "tint": "#8FBF7A",
       "blurb": "A curated mix of easy-care rosette succulents, perfect for a sunny windowsill.",
+      "slug": "succulent-mix-echeveria-haworthia-sedum",
+      "type": "plant",
+      "legacyCategory": "Cacti, Succulents & Bonsai",
+      "categorySlug": "succulents-cacti",
+      "subcategorySlug": "succulents",
+      "commonName": "Succulent Mix",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [
+        "succulents",
+        "echeveria",
+        "haworthia",
+        "sedum"
+      ],
+      "tags": [
+        "beginner",
+        "low-maintenance"
+      ],
+      "priceNum": 149,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
-          "office",
-          "balcony",
-          "living-room"
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "compact",
+        "placement": [
+          "desk",
+          "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "CS-002",
-      "group": "plants",
-      "category": "Cacti, Succulents & Bonsai",
+      "category": "Succulents & Cacti",
       "name": "Mini Desk Cacti (Mammillaria & more)",
       "price": "₹129",
       "tint": "#6B9B5A",
       "blurb": "Tiny desk-friendly cacti that barely need watering — great desk companions.",
+      "slug": "mini-desk-cacti-mammillaria-and-more",
+      "type": "plant",
+      "legacyCategory": "Cacti, Succulents & Bonsai",
+      "categorySlug": "succulents-cacti",
+      "subcategorySlug": "cacti",
+      "commonName": "Mini Desk Cacti",
+      "botanicalName": "Mammillaria spp.",
+      "hindiNames": [],
+      "synonyms": [
+        "cactus",
+        "cacti",
+        "mammillaria"
+      ],
+      "tags": [
+        "beginner",
+        "low-maintenance"
+      ],
+      "priceNum": 129,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "low",
-        "care": "easy",
-        "petSafe": null,
-        "bestFor": [
-          "office",
-          "living-room"
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect",
+          "full-sun"
+        ],
+        "maintenance": "easy",
+        "watering": "low",
+        "growthHabit": "compact",
+        "placement": [
+          "desk",
+          "balcony"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "CS-003",
-      "group": "plants",
-      "category": "Cacti, Succulents & Bonsai",
+      "category": "Bonsai & Specialty Plants",
       "name": "Ficus Bonsai",
       "price": "₹999",
       "tint": "#4A6B3E",
       "blurb": "Trained ficus bonsai with an established trunk — a striking tabletop piece.",
       "size": "15–20 cm",
+      "slug": "ficus-bonsai",
+      "type": "plant",
+      "legacyCategory": "Cacti, Succulents & Bonsai",
+      "categorySlug": "bonsai-specialty-plants",
+      "subcategorySlug": "bonsai",
+      "commonName": "Ficus Bonsai",
+      "botanicalName": "Ficus spp.",
+      "hindiNames": [
+        "बोनसाई"
+      ],
+      "synonyms": [
+        "bonsai",
+        "ficus"
+      ],
+      "tags": [
+        "gifting"
+      ],
+      "priceNum": 999,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "expert",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect"
+        ],
+        "maintenance": "advanced",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
           "living-room",
           "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "CS-004",
-      "group": "plants",
-      "category": "Cacti, Succulents & Bonsai",
+      "category": "Bonsai & Specialty Plants",
       "name": "Banyan Bonsai",
       "price": "₹1,999",
       "tint": "#3E5C33",
       "blurb": "Aerial-root banyan trained into bonsai form — a slow, rewarding centrepiece.",
       "size": "25–30 cm",
+      "slug": "banyan-bonsai",
+      "type": "plant",
+      "legacyCategory": "Cacti, Succulents & Bonsai",
+      "categorySlug": "bonsai-specialty-plants",
+      "subcategorySlug": "bonsai",
+      "commonName": "Banyan Bonsai",
+      "botanicalName": "Ficus benghalensis",
+      "hindiNames": [
+        "bargad",
+        "vat",
+        "बरगद"
+      ],
+      "synonyms": [
+        "bonsai",
+        "banyan"
+      ],
+      "tags": [
+        "gifting",
+        "statement"
+      ],
+      "priceNum": 1999,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "expert",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect"
+        ],
+        "maintenance": "advanced",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
           "living-room",
           "office"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "CS-005",
-      "group": "plants",
-      "category": "Cacti, Succulents & Bonsai",
+      "category": "Bonsai & Specialty Plants",
       "name": "Carmona Micro-tree Bonsai",
       "price": "₹899",
       "tint": "#4E7A4E",
       "blurb": "Fine-leafed Carmona (Fukien Tea) trained as a micro bonsai, tiny white flowers.",
       "size": "15–20 cm",
+      "slug": "carmona-micro-tree-bonsai",
+      "type": "plant",
+      "legacyCategory": "Cacti, Succulents & Bonsai",
+      "categorySlug": "bonsai-specialty-plants",
+      "subcategorySlug": "bonsai",
+      "commonName": "Carmona Micro-tree Bonsai",
+      "botanicalName": "Carmona retusa",
+      "hindiNames": [],
+      "synonyms": [
+        "bonsai",
+        "fukien tea",
+        "ehretia microphylla"
+      ],
+      "tags": [
+        "gifting"
+      ],
+      "priceNum": 899,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "bright",
-        "water": "medium",
-        "care": "expert",
-        "petSafe": null,
-        "bestFor": [
+        "environment": "both",
+        "sunlight": [
+          "bright-indirect"
+        ],
+        "maintenance": "advanced",
+        "watering": "moderate",
+        "growthHabit": "tree",
+        "placement": [
           "living-room",
-          "office"
+          "desk"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "PT-001",
-      "group": "pots",
-      "category": "Pots",
+      "category": "Pots & Planters",
       "name": "Terracotta Classic",
       "price": "₹249",
       "tint": "#C4703C",
       "image": "/plants/Terracotta Classic.png",
       "blurb": "Breathable clay pot, the reliable everyday choice for most plants.",
       "size": "8 inch",
-      "drainage": "Drainage hole"
+      "drainage": "Drainage hole",
+      "slug": "terracotta-classic",
+      "type": "supply",
+      "legacyCategory": "Pots",
+      "categorySlug": "pots-planters",
+      "subcategorySlug": "",
+      "commonName": "Terracotta Classic",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "PT-002",
-      "group": "pots",
-      "category": "Pots",
+      "category": "Pots & Planters",
       "name": "Matte Ceramic — White",
       "price": "₹549",
       "tint": "#E8E3D6",
       "image": "/plants/Matte Ceramic_White.jpg",
       "blurb": "Clean, minimal finish that works with any interior style.",
       "size": "6 inch",
-      "drainage": "Drainage hole + tray"
+      "drainage": "Drainage hole + tray",
+      "slug": "matte-ceramic-white",
+      "type": "supply",
+      "legacyCategory": "Pots",
+      "categorySlug": "pots-planters",
+      "subcategorySlug": "",
+      "commonName": "Matte Ceramic — White",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 549,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "PT-003",
-      "group": "pots",
-      "category": "Pots",
+      "category": "Pots & Planters",
       "name": "Hanging Macrame Planter",
       "price": "₹399",
       "tint": "#B9A27C",
       "image": "/plants/Hanging Macrame Planter.jpeg",
       "blurb": "Handwoven cotton hanger, perfect for trailing plants near a window.",
       "size": "Fits 6 inch pot",
-      "drainage": "Hanger only (pot sold separately)"
+      "drainage": "Hanger only (pot sold separately)",
+      "slug": "hanging-macrame-planter",
+      "type": "supply",
+      "legacyCategory": "Pots",
+      "categorySlug": "pots-planters",
+      "subcategorySlug": "",
+      "commonName": "Hanging Macrame Planter",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 399,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "PT-004",
-      "group": "pots",
-      "category": "Pots",
+      "category": "Pots & Planters",
       "name": "Textured Cement Planter",
       "price": "₹449",
       "tint": "#9CA39B",
       "image": "/plants/Textured Cement Planter.png",
       "blurb": "Raw, industrial finish — a favourite for balconies and patios.",
       "size": "8 inch",
-      "drainage": "Drainage hole"
+      "drainage": "Drainage hole",
+      "slug": "textured-cement-planter",
+      "type": "supply",
+      "legacyCategory": "Pots",
+      "categorySlug": "pots-planters",
+      "subcategorySlug": "",
+      "commonName": "Textured Cement Planter",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 449,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "CB-001",
-      "group": "combos",
-      "category": "Combos",
+      "category": "Combos & Gifts",
       "name": "Starter Balcony Combo",
       "price": "₹899",
       "tint": "#3FAE6B",
-      "blurb": "3 easy-care plants + matching terracotta pots, ready to place."
+      "blurb": "3 easy-care plants + matching terracotta pots, ready to place.",
+      "slug": "starter-balcony-combo",
+      "type": "supply",
+      "legacyCategory": "Combos",
+      "categorySlug": "combos-gifts",
+      "subcategorySlug": "",
+      "commonName": "Starter Balcony Combo",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [
+        "gifting"
+      ],
+      "priceNum": 899,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "CB-002",
-      "group": "combos",
-      "category": "Combos",
+      "category": "Combos & Gifts",
       "name": "Work-from-Home Desk Combo",
       "price": "₹599",
       "tint": "#4CA35A",
-      "blurb": "One low-light desk plant + a compact ceramic pot, no maintenance stress."
+      "blurb": "One low-light desk plant + a compact ceramic pot, no maintenance stress.",
+      "slug": "work-from-home-desk-combo",
+      "type": "supply",
+      "legacyCategory": "Combos",
+      "categorySlug": "combos-gifts",
+      "subcategorySlug": "",
+      "commonName": "Work-from-Home Desk Combo",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [
+        "gifting"
+      ],
+      "priceNum": 599,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "IN-008",
-      "group": "plants",
-      "category": "Indoor & Air-Purifying",
+      "category": "Indoor Plants",
       "name": "Syngonium",
       "price": "₹99",
       "tint": "#6FAE6B",
       "blurb": "Arrow-shaped leaves, easy to grow in water or soil — a budget-friendly starter plant.",
+      "slug": "syngonium",
+      "type": "plant",
+      "legacyCategory": "Indoor & Air-Purifying",
+      "categorySlug": "indoor-plants",
+      "subcategorySlug": "foliage-plants",
+      "commonName": "Syngonium",
+      "botanicalName": "Syngonium podophyllum",
+      "hindiNames": [],
+      "synonyms": [
+        "arrowhead plant",
+        "arrowhead vine",
+        "nephthytis"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "priceNum": 99,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false,
       "attrs": {
-        "light": "low",
-        "water": "medium",
-        "care": "easy",
-        "petSafe": false,
-        "bestFor": [
+        "environment": "indoor",
+        "sunlight": [
+          "low-light",
+          "indirect"
+        ],
+        "maintenance": "easy",
+        "watering": "moderate",
+        "growthHabit": "climbing",
+        "placement": [
           "bedroom",
-          "office"
+          "office",
+          "desk"
         ]
-      }
+      },
+      "attrsVerified": false
     },
     {
       "id": "PT-005",
-      "group": "pots",
-      "category": "Pots",
+      "category": "Pots & Planters",
       "name": "Basic Plastic Pot (6 inch)",
       "price": "₹79",
       "tint": "#5A5F5A",
-      "blurb": "Lightweight, durable everyday nursery pot with drainage holes."
+      "blurb": "Lightweight, durable everyday nursery pot with drainage holes.",
+      "slug": "basic-plastic-pot-6-inch",
+      "type": "supply",
+      "legacyCategory": "Pots",
+      "categorySlug": "pots-planters",
+      "subcategorySlug": "",
+      "commonName": "Basic Plastic Pot",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 79,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SO-001",
-      "group": "soil",
       "category": "Soil & Fertilizers",
       "name": "Potting Mix (5 kg)",
       "price": "₹199",
       "tint": "#6B4A32",
-      "blurb": "Ready-to-use blend of garden soil, cocopeat and compost for pots and planters."
+      "blurb": "Ready-to-use blend of garden soil, cocopeat and compost for pots and planters.",
+      "slug": "potting-mix-5-kg",
+      "type": "supply",
+      "legacyCategory": "Soil & Fertilizers",
+      "categorySlug": "soil-fertilizers",
+      "subcategorySlug": "",
+      "commonName": "Potting Mix",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SO-002",
-      "group": "soil",
       "category": "Soil & Fertilizers",
       "name": "Vermicompost (2 kg)",
       "price": "₹149",
       "tint": "#5A3E2B",
-      "blurb": "Nutrient-rich organic compost — mix into soil or top-dress every 6–8 weeks."
+      "blurb": "Nutrient-rich organic compost — mix into soil or top-dress every 6–8 weeks.",
+      "slug": "vermicompost-2-kg",
+      "type": "supply",
+      "legacyCategory": "Soil & Fertilizers",
+      "categorySlug": "soil-fertilizers",
+      "subcategorySlug": "",
+      "commonName": "Vermicompost",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 149,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SO-003",
-      "group": "soil",
       "category": "Soil & Fertilizers",
       "name": "Cocopeat Block (5 kg)",
       "price": "₹179",
       "tint": "#8A6A4A",
-      "blurb": "Expands into light, moisture-holding growing medium — ideal for seedlings and succulents."
+      "blurb": "Expands into light, moisture-holding growing medium — ideal for seedlings and succulents.",
+      "slug": "cocopeat-block-5-kg",
+      "type": "supply",
+      "legacyCategory": "Soil & Fertilizers",
+      "categorySlug": "soil-fertilizers",
+      "subcategorySlug": "",
+      "commonName": "Cocopeat Block",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 179,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SO-004",
-      "group": "soil",
       "category": "Soil & Fertilizers",
       "name": "Neem Cake Fertilizer (1 kg)",
       "price": "₹129",
       "tint": "#7A6A3E",
-      "blurb": "Organic slow-release feed that also helps keep soil pests in check."
+      "blurb": "Organic slow-release feed that also helps keep soil pests in check.",
+      "slug": "neem-cake-fertilizer-1-kg",
+      "type": "supply",
+      "legacyCategory": "Soil & Fertilizers",
+      "categorySlug": "soil-fertilizers",
+      "subcategorySlug": "",
+      "commonName": "Neem Cake Fertilizer",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 129,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SO-005",
-      "group": "soil",
       "category": "Soil & Fertilizers",
       "name": "Organic Pest Spray (500 ml)",
       "price": "₹249",
       "tint": "#6F8F45",
-      "blurb": "Neem-based ready-to-use spray for mealybugs, aphids and whiteflies."
+      "blurb": "Neem-based ready-to-use spray for mealybugs, aphids and whiteflies.",
+      "slug": "organic-pest-spray-500-ml",
+      "type": "supply",
+      "legacyCategory": "Soil & Fertilizers",
+      "categorySlug": "soil-fertilizers",
+      "subcategorySlug": "",
+      "commonName": "Organic Pest Spray",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SD-001",
-      "group": "seeds",
       "category": "Seeds & Bulbs",
       "name": "Kitchen Herb Seed Kit",
       "price": "₹199",
       "tint": "#5FA35F",
-      "blurb": "Tulsi, coriander, mint and basil seeds with sowing guide."
+      "blurb": "Tulsi, coriander, mint and basil seeds with sowing guide.",
+      "slug": "kitchen-herb-seed-kit",
+      "type": "supply",
+      "legacyCategory": "Seeds & Bulbs",
+      "categorySlug": "seeds-bulbs",
+      "subcategorySlug": "",
+      "commonName": "Kitchen Herb Seed Kit",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SD-002",
-      "group": "seeds",
       "category": "Seeds & Bulbs",
       "name": "Seasonal Flower Seeds (Pack of 5)",
       "price": "₹149",
       "tint": "#E8A93C",
-      "blurb": "Marigold, zinnia, cosmos, sunflower and petunia seeds for the season."
+      "blurb": "Marigold, zinnia, cosmos, sunflower and petunia seeds for the season.",
+      "slug": "seasonal-flower-seeds-pack-of-5",
+      "type": "supply",
+      "legacyCategory": "Seeds & Bulbs",
+      "categorySlug": "seeds-bulbs",
+      "subcategorySlug": "",
+      "commonName": "Seasonal Flower Seeds",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 149,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "SD-003",
-      "group": "seeds",
       "category": "Seeds & Bulbs",
       "name": "Winter Vegetable Seed Pack",
       "price": "₹179",
       "tint": "#7BA75E",
-      "blurb": "Spinach, methi, tomato, radish and carrot seeds sized for pots and grow bags."
+      "blurb": "Spinach, methi, tomato, radish and carrot seeds sized for pots and grow bags.",
+      "slug": "winter-vegetable-seed-pack",
+      "type": "supply",
+      "legacyCategory": "Seeds & Bulbs",
+      "categorySlug": "seeds-bulbs",
+      "subcategorySlug": "",
+      "commonName": "Winter Vegetable Seed Pack",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 179,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "TL-001",
-      "group": "tools",
-      "category": "Garden Tools",
+      "category": "Garden Tools & Supplies",
       "name": "Hand Tool Set (3-piece)",
       "price": "₹349",
       "tint": "#8A8F8A",
-      "blurb": "Trowel, hand fork and cultivator for repotting and weeding."
+      "blurb": "Trowel, hand fork and cultivator for repotting and weeding.",
+      "slug": "hand-tool-set-3-piece",
+      "type": "supply",
+      "legacyCategory": "Garden Tools",
+      "categorySlug": "garden-tools",
+      "subcategorySlug": "",
+      "commonName": "Hand Tool Set",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 349,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "TL-002",
-      "group": "tools",
-      "category": "Garden Tools",
+      "category": "Garden Tools & Supplies",
       "name": "Pruning Secateurs",
       "price": "₹299",
       "tint": "#7A8A7E",
-      "blurb": "Sharp, rust-resistant secateurs for clean cuts on stems and small branches."
+      "blurb": "Sharp, rust-resistant secateurs for clean cuts on stems and small branches.",
+      "slug": "pruning-secateurs",
+      "type": "supply",
+      "legacyCategory": "Garden Tools",
+      "categorySlug": "garden-tools",
+      "subcategorySlug": "",
+      "commonName": "Pruning Secateurs",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 299,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "TL-003",
-      "group": "tools",
-      "category": "Garden Tools",
+      "category": "Garden Tools & Supplies",
       "name": "Watering Can (2 L)",
       "price": "₹249",
       "tint": "#6F9A8A",
-      "blurb": "Long-spout watering can for precise, gentle watering of indoor plants."
+      "blurb": "Long-spout watering can for precise, gentle watering of indoor plants.",
+      "slug": "watering-can-2-l",
+      "type": "supply",
+      "legacyCategory": "Garden Tools",
+      "categorySlug": "garden-tools",
+      "subcategorySlug": "",
+      "commonName": "Watering Can",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 249,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "TL-004",
-      "group": "tools",
-      "category": "Garden Tools",
+      "category": "Garden Tools & Supplies",
       "name": "Hand Sprayer / Mister (1 L)",
       "price": "₹199",
       "tint": "#7AA8A0",
-      "blurb": "Fine-mist sprayer for foliage, seedlings and applying pest sprays."
+      "blurb": "Fine-mist sprayer for foliage, seedlings and applying pest sprays.",
+      "slug": "hand-sprayer-mister-1-l",
+      "type": "supply",
+      "legacyCategory": "Garden Tools",
+      "categorySlug": "garden-tools",
+      "subcategorySlug": "",
+      "commonName": "Hand Sprayer / Mister",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 199,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "TL-005",
-      "group": "tools",
-      "category": "Garden Tools",
+      "category": "Garden Tools & Supplies",
       "name": "Grow Bags (Set of 5, 12 inch)",
       "price": "₹299",
       "tint": "#4A4F4A",
-      "blurb": "Breathable fabric grow bags for vegetables, herbs and flowering plants."
+      "blurb": "Breathable fabric grow bags for vegetables, herbs and flowering plants.",
+      "slug": "grow-bags-set-of-5-12-inch",
+      "type": "supply",
+      "legacyCategory": "Garden Tools",
+      "categorySlug": "garden-tools",
+      "subcategorySlug": "",
+      "commonName": "Grow Bags",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 299,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "CB-003",
-      "group": "combos",
-      "category": "Combos",
+      "category": "Combos & Gifts",
       "name": "Plant Care Starter Kit",
       "price": "₹699",
       "tint": "#4CA35A",
-      "blurb": "Potting mix, vermicompost, hand tool set and watering can — everything for first-time plant parents."
+      "blurb": "Potting mix, vermicompost, hand tool set and watering can — everything for first-time plant parents.",
+      "slug": "plant-care-starter-kit",
+      "type": "supply",
+      "legacyCategory": "Combos",
+      "categorySlug": "combos-gifts",
+      "subcategorySlug": "",
+      "commonName": "Plant Care Starter Kit",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [],
+      "priceNum": 699,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     },
     {
       "id": "CB-004",
-      "group": "combos",
-      "category": "Combos",
+      "category": "Combos & Gifts",
       "name": "Gifting Combo (Plant + Ceramic Pot)",
       "price": "₹799",
       "tint": "#B9A27C",
-      "blurb": "Lucky plant in a matte ceramic pot with a handwritten card — ready to gift."
+      "blurb": "Lucky plant in a matte ceramic pot with a handwritten card — ready to gift.",
+      "slug": "gifting-combo-plant-ceramic-pot",
+      "type": "supply",
+      "legacyCategory": "Combos",
+      "categorySlug": "combos-gifts",
+      "subcategorySlug": "",
+      "commonName": "Gifting Combo",
+      "botanicalName": "",
+      "hindiNames": [],
+      "synonyms": [],
+      "tags": [
+        "gifting"
+      ],
+      "priceNum": 799,
+      "status": "published",
+      "stock": null,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "seasonal": false
     }
   ]
 }

@@ -1,17 +1,22 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Eyebrow, Reveal } from "../components/UI.jsx";
-import { PRODUCTS, SHOP_CATEGORIES, SHOP_TRUST, SHOP_INFO, SHOP_FAQ } from "../data.js";
+import { SHOP_TRUST, SHOP_INFO, SHOP_FAQ } from "../data.js";
+import { Link, useSearchParams, useLocation } from "react-router-dom";
+import { useCatalog } from "../lib/store.js";
+import { indexProduct, searchProducts, suggest, applyFilters, sortProducts, inCollection, isAvailable, priceOf } from "../lib/catalog.js";
+import CategoryTiles from "../components/CategoryTiles.jsx";
+import { FilterPanel, ActiveFilters, Pill, EMPTY_FILTERS, countActive } from "../components/ShopFilters.jsx";
 import { WHATSAPP } from "../components/Nav.jsx";
 import SEO, { SITE_URL } from "../components/SEO.jsx";
 import { useT, expandQuery } from "../i18n.jsx";
 
 const SITUATIONS = [
-  { id: "low", k: "sLow", test: (p) => /low/i.test(p.light || "") },
+  { id: "low", k: "sLow", test: (p) => p.attrs?.sunlight?.includes("low-light") || /low/i.test(p.light || "") },
   { id: "pet", k: "sPet", test: (p) => p.petSafe === true },
-  { id: "gift", k: "sGift", test: (p) => p.category === "Combos" || /gift/i.test(p.name) },
-  { id: "puja", k: "sPuja", test: (p) => /tulsi|marigold|gainda|mogra|jasmine|hibiscus|gudhal/i.test(p.name) },
-  { id: "vastu", k: "sVastu", test: (p) => p.category === "Lucky & Vastu" },
-  { id: "under", k: "sUnder", test: (p) => priceNum(p.price) <= 199 },
+  { id: "gift", k: "sGift", test: (p) => p.categorySlug === "combos-gifts" || (p.tags || []).includes("gifting") || /gift/i.test(p.name) },
+  { id: "puja", k: "sPuja", test: (p) => (p.tags || []).includes("puja") },
+  { id: "vastu", k: "sVastu", test: (p) => (p.tags || []).includes("vastu") || p.legacyCategory === "Lucky & Vastu" },
+  { id: "under", k: "sUnder", test: (p) => priceOf(p) <= 199 },
 ];
 
 const priceNum = (p) => Number((p || "").replace(/[^\d]/g, "")) || 0;
@@ -20,7 +25,7 @@ const FREE_DELIVERY_ABOVE = 399;
 const DELIVERY_FEE = 75;
 const CART_KEY = "vasukii-cart-v1";
 
-const SHOP_JSON_LD = {
+const shopJsonLd = (PRODUCTS) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Vasukii Plant & Pot Shop",
@@ -36,13 +41,13 @@ const SHOP_JSON_LD = {
       offers: {
         "@type": "Offer",
         priceCurrency: "INR",
-        price: String(priceNum(p.price)),
-        availability: "https://schema.org/InStock",
+        price: String(priceOf(p)),
+        availability: isAvailable(p) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         areaServed: "Lucknow",
       },
     },
   })),
-};
+});
 
 const FAQ_JSON_LD = {
   "@context": "https://schema.org",
@@ -117,12 +122,13 @@ function ProductCard({ product, onAdd, qty }) {
           <div className="mt-auto">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-serif text-lg font-semibold text-emerald-700">{product.price}</span>
-              <span className="text-[11px] text-emerald-700/80">● In stock · Lucknow</span>
+              <span className="text-[11px] text-emerald-700/80">{isAvailable(product) ? "● In stock · Lucknow" : "○ Out of stock"}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onAdd(product)}
-                className="flex-1 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-emerald-950 transition-transform hover:-translate-y-0.5"
+                disabled={!isAvailable(product)}
+                className="flex-1 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-emerald-950 transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {qty > 0 ? `${t("addMore")} (${qty} ${t("inBasket")})` : t("add")}
               </button>
@@ -236,15 +242,24 @@ function Basket({ items, onClose, onQty, onRemove, onClear }) {
 
 export default function Shop() {
   const { t } = useT();
+  const { products: PRODUCTS, categories, collections, options, loading } = useCatalog();
+  const [params, setParams] = useSearchParams();
+  const cat = params.get("cat") || "";
+  const sub = params.get("sub") || "";
+  const colSlug = params.get("col") || "";
+  const setParam = (k, v) => {
+    const n = new URLSearchParams(params);
+    if (v) n.set(k, v); else n.delete(k);
+    if (k === "cat") n.delete("sub");
+    setParams(n, { replace: true });
+  };
   const [situation, setSituation] = useState(null);
-  const [active, setActive] = useState("All");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(params.get("q") || "");
   const [sort, setSort] = useState("featured");
-  const [maxPrice, setMaxPrice] = useState("any");
   const [petSafeOnly, setPetSafeOnly] = useState(false);
-  const [lightF, setLightF] = useState("any");
-  const [careF, setCareF] = useState("any");
-  const [roomF, setRoomF] = useState("any");
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [showFilters, setShowFilters] = useState(false);
+  const [limit, setLimit] = useState(24);
   const [cart, setCart] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(CART_KEY)) || [];
@@ -278,26 +293,52 @@ export default function Shop() {
   const count = cart.reduce((t, i) => t + i.qty, 0);
   const qtyOf = (name) => cart.find((i) => i.name === name)?.qty || 0;
 
+  const catNames = useMemo(() => {
+    const m = {};
+    categories.forEach((c) => { m[c.slug] = c.name; (c.subs || []).forEach((x) => { m[x.slug] = x.name; }); });
+    return m;
+  }, [categories]);
+  const indexes = useMemo(() => new Map(PRODUCTS.map((p) => [p.id || p.name, indexProduct(p, catNames)])), [PRODUCTS, catNames]);
+  const activeCat = categories.find((c) => c.slug === cat);
+  const activeCol = collections.find((c) => c.slug === colSlug);
+
+  // category / collection counts (collections with no products stay hidden)
+  const catCount = useMemo(() => {
+    const m = {};
+    PRODUCTS.forEach((p) => { m[p.categorySlug] = (m[p.categorySlug] || 0) + 1; if (p.subcategorySlug) m[p.subcategorySlug] = (m[p.subcategorySlug] || 0) + 1; });
+    return m;
+  }, [PRODUCTS]);
+  const colCount = useMemo(() => Object.fromEntries(collections.map((c) => [c.slug, PRODUCTS.filter((p) => inCollection(p, c)).length])), [PRODUCTS, collections]);
+
   const visible = useMemo(() => {
-    const q = expandQuery(query.trim());
     const sit = SITUATIONS.find((x) => x.id === situation);
     let list = PRODUCTS.filter((p) => {
-      if (active !== "All" && p.category !== active) return false;
+      if (cat && p.categorySlug !== cat) return false;
+      if (sub && p.subcategorySlug !== sub) return false;
+      if (activeCol && !inCollection(p, activeCol)) return false;
       if (sit && !sit.test(p)) return false;
-      if (q.trim() && !q.trim().split(/\s+/).some((w) => `${p.name} ${p.blurb} ${p.category}`.toLowerCase().includes(w))) return false;
-      if (maxPrice !== "any" && priceNum(p.price) > Number(maxPrice)) return false;
       if (petSafeOnly && p.petSafe !== true) return false;
-      // Care filters read the structured attrs from catalog.json (plants only)
-      if (lightF !== "any" && p.attrs?.light !== lightF) return false;
-      if (careF !== "any" && p.attrs?.care !== careF) return false;
-      if (roomF !== "any" && !p.attrs?.bestFor?.includes(roomF)) return false;
       return true;
     });
-    if (sort === "low") list = [...list].sort((a, b) => priceNum(a.price) - priceNum(b.price));
-    if (sort === "high") list = [...list].sort((a, b) => priceNum(b.price) - priceNum(a.price));
-    if (sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (query.trim()) list = searchProducts(list, indexes, query);
+    list = applyFilters(list, filters);
+    if (sort !== "featured") list = sortProducts(list, sort);
     return list;
-  }, [active, query, sort, maxPrice, petSafeOnly, situation, lightF, careF, roomF]);
+  }, [PRODUCTS, indexes, cat, sub, activeCol, situation, petSafeOnly, query, filters, sort]);
+
+  useEffect(() => { setLimit(24); }, [cat, sub, colSlug, situation, petSafeOnly, query, filters, sort]);
+  const suggestions = useMemo(() => suggest(PRODUCTS, query), [PRODUCTS, query]);
+  const shopLd = useMemo(() => shopJsonLd(PRODUCTS), [PRODUCTS]);
+  const nActive = countActive(filters);
+  const browseMode = !cat && !colSlug && !query.trim() && !situation && !petSafeOnly && nActive === 0;
+  const plantCats = categories.filter((c) => c.kind !== "supply" && catCount[c.slug] > 0);
+  const supplyCats = categories.filter((c) => c.kind === "supply" && catCount[c.slug] > 0);
+  const location = useLocation();
+  useEffect(() => {
+    const id = location.hash.replace("#", "");
+    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  }, [location.hash, location.search]);
+  const resetAll = () => { setParams({}, { replace: true }); setQuery(""); setPetSafeOnly(false); setSituation(null); setFilters(EMPTY_FILTERS); };
 
   const select =
     "rounded-full border border-stone-900/15 bg-emerald-950 px-4 py-2 text-xs font-medium text-stone-200 focus:border-emerald-400 focus:outline-none";
@@ -308,7 +349,7 @@ export default function Shop() {
         title="Shop Plants, Pots, Soil & Garden Tools Online"
         description="Fragrant, lucky & Vastu, medicinal, indoor air-purifying, flowering, fruit and bonsai plants — plus pots, soil, fertilizers, seeds, tools and combos, delivered in Lucknow."
         path="/shop"
-        jsonLd={[SHOP_JSON_LD, FAQ_JSON_LD]}
+        jsonLd={[shopLd, FAQ_JSON_LD]}
       />
 
       <header className="relative overflow-hidden px-6 pb-10 pt-20 sm:pt-24">
@@ -335,54 +376,81 @@ export default function Shop() {
         </div>
       </section>
 
+      {browseMode ? (
+        <section id="categories" className="scroll-mt-24 px-6 pb-10">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-5 text-center font-serif text-2xl font-semibold text-stone-50 sm:text-3xl">Shop by category</h2>
+            <CategoryTiles categories={plantCats} counts={catCount} products={PRODUCTS} onPick={(slug) => setParam("cat", slug)} />
+            {supplyCats.length > 0 && (
+              <>
+                <h2 className="mb-4 mt-10 text-center font-serif text-xl font-semibold text-stone-50">Pots, soil &amp; garden supplies</h2>
+                <CategoryTiles compact categories={supplyCats} counts={catCount} products={PRODUCTS} onPick={(slug) => setParam("cat", slug)} cols="md:grid-cols-5" />
+              </>
+            )}
+          </div>
+        </section>
+      ) : activeCat ? (
+        <section id="categories" className="scroll-mt-24 px-6 pb-6">
+          <div className="mx-auto max-w-5xl text-center">
+            <button onClick={() => setParam("cat", "")} className="text-xs font-semibold text-emerald-700 hover:text-emerald-800">← All categories</button>
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-stone-50">{activeCat.name}</h2>
+            <p className="mt-1 text-xs text-stone-400">{catCount[cat] || 0} products</p>
+            {(activeCat.subs || []).some((x) => catCount[x.slug] > 0) && (
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <Pill tone="solid" active={!sub} onClick={() => setParam("sub", "")}>All {activeCat.name}</Pill>
+                {activeCat.subs.filter((x) => catCount[x.slug] > 0).map((x) => (
+                  <Pill key={x.slug} tone="solid" active={sub === x.slug} onClick={() => setParam("sub", sub === x.slug ? "" : x.slug)} count={catCount[x.slug]}>{x.name}</Pill>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      ) : null}
+
       <section className="px-6 pb-4">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3">
           <input
             type="search"
+            list="shop-suggestions"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("search")}
             aria-label="Search the shop"
             className="w-full max-w-xs rounded-full border border-stone-900/15 bg-emerald-950 px-4 py-2 text-sm text-stone-50 placeholder-stone-500 focus:border-emerald-400 focus:outline-none"
           />
+          <datalist id="shop-suggestions">
+            {suggestions.map((s2) => <option key={s2.id || s2.label} value={s2.label}>{s2.via}</option>)}
+          </datalist>
           <select value={sort} onChange={(e) => setSort(e.target.value)} className={select} aria-label="Sort products">
-            <option value="featured">Sort: Featured</option>
+            <option value="featured">{query.trim() ? "Sort: Best match" : "Sort: Featured"}</option>
             <option value="low">Price: Low to high</option>
             <option value="high">Price: High to low</option>
             <option value="az">Name: A to Z</option>
+            <option value="new">New arrivals first</option>
           </select>
-          <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className={select} aria-label="Maximum price">
-            <option value="any">Any price</option>
-            <option value="200">Under ₹200</option>
-            <option value="500">Under ₹500</option>
-            <option value="1000">Under ₹1,000</option>
-          </select>
-          <select value={lightF} onChange={(e) => setLightF(e.target.value)} className={select} aria-label="Light needed">
-            <option value="any">Any light</option>
-            <option value="low">Low light</option>
-            <option value="medium">Medium light</option>
-            <option value="bright">Bright light</option>
-          </select>
-          <select value={careF} onChange={(e) => setCareF(e.target.value)} className={select} aria-label="Care level">
-            <option value="any">Any care level</option>
-            <option value="easy">Easy care</option>
-            <option value="moderate">Moderate care</option>
-            <option value="expert">Expert care</option>
-          </select>
-          <select value={roomF} onChange={(e) => setRoomF(e.target.value)} className={select} aria-label="Best for">
-            <option value="any">Any spot</option>
-            <option value="balcony">Balcony</option>
-            <option value="bedroom">Bedroom</option>
-            <option value="office">Office</option>
-            <option value="living-room">Living room</option>
-            <option value="kitchen">Kitchen</option>
-            <option value="garden">Garden</option>
-          </select>
+          <button
+            onClick={() => setShowFilters((v) => !v)}
+            aria-expanded={showFilters}
+            className={select + " cursor-pointer"}
+          >
+            Filters{nActive ? ` (${nActive})` : ""} {showFilters ? "▴" : "▾"}
+          </button>
           <label className="flex cursor-pointer items-center gap-2 text-xs text-stone-300">
             <input type="checkbox" checked={petSafeOnly} onChange={(e) => setPetSafeOnly(e.target.checked)} className="accent-emerald-500" />
             Pet-safe only
           </label>
         </div>
+        {showFilters && <FilterPanel products={PRODUCTS} options={options} f={filters} setF={setFilters} />}
+        <ActiveFilters
+          f={filters}
+          setF={setFilters}
+          options={options}
+          extra={[
+            ...(activeCat ? [{ label: activeCat.name, remove: () => setParam("cat", "") }] : []),
+            ...(sub ? [{ label: catNames[sub] || sub, remove: () => setParam("sub", "") }] : []),
+            ...(activeCol ? [{ label: activeCol.name, remove: () => setParam("col", "") }] : []),
+          ]}
+        />
       </section>
 
       <section className="px-6 pb-3">
@@ -404,26 +472,24 @@ export default function Shop() {
         </div>
       </section>
 
-      <section className="px-6 pb-8">
+      <section className="px-6 pb-3">
+        <p className="mb-2 text-center text-xs text-stone-400">Collections</p>
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2.5">
-          {SHOP_CATEGORIES.map((c) => (
-            <button
-              key={c}
-              onClick={() => setActive(c)}
-              className={
-                "rounded-full border px-4 py-2 text-xs font-medium transition-colors " +
-                (active === c
-                  ? "border-emerald-400 bg-emerald-400/15 text-emerald-800"
-                  : "border-stone-900/15 text-stone-300 hover:border-stone-900/30 hover:text-stone-100")
-              }
-            >
-              {c}
-            </button>
+          {collections.filter((c) => colCount[c.slug] > 0 && c.slug !== "all-plants").map((c) => (
+            <Pill key={c.slug} tone="solid" active={colSlug === c.slug} onClick={() => setParam("col", colSlug === c.slug ? "" : c.slug)} count={colCount[c.slug]}>
+              {c.name}
+            </Pill>
           ))}
         </div>
-        <p className="mt-4 text-center text-xs text-stone-400">
-          Showing {visible.length} of {PRODUCTS.length} products
+      </section>
+
+      <section id="products" className="scroll-mt-24 px-6 pb-8">
+        <p className="mt-4 text-center text-xs text-stone-400" aria-live="polite">
+          {loading ? "Loading…" : `Showing ${Math.min(limit, visible.length)} of ${visible.length} products`}
         </p>
+        {!browseMode && !cat && (
+          <p className="mt-2 text-center"><button onClick={resetAll} className="text-xs font-semibold text-emerald-700 hover:text-emerald-800">← Browse all categories</button></p>
+        )}
       </section>
 
       <section className="px-6 pb-24">
@@ -431,7 +497,7 @@ export default function Shop() {
           <div className="mx-auto max-w-md text-center">
             <p className="text-stone-300">No products match your filters.</p>
             <button
-              onClick={() => { setActive("All"); setQuery(""); setMaxPrice("any"); setPetSafeOnly(false); setSituation(null); setLightF("any"); setCareF("any"); setRoomF("any"); }}
+              onClick={resetAll}
               className="mt-4 rounded-full border border-stone-900/20 px-5 py-2 text-xs font-semibold text-stone-200"
             >
               Clear filters
@@ -439,9 +505,16 @@ export default function Shop() {
           </div>
         ) : (
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((product) => (
-              <ProductCard key={product.name} product={product} onAdd={addToCart} qty={qtyOf(product.name)} />
+            {visible.slice(0, limit).map((product) => (
+              <ProductCard key={product.id || product.name} product={product} onAdd={addToCart} qty={qtyOf(product.name)} />
             ))}
+          </div>
+        )}
+        {visible.length > limit && (
+          <div className="mt-8 text-center">
+            <button onClick={() => setLimit((n) => n + 24)} className="rounded-full border border-stone-900/20 px-6 py-2.5 text-xs font-semibold text-stone-200 hover:border-stone-900/40">
+              Show more ({visible.length - limit} left)
+            </button>
           </div>
         )}
       </section>

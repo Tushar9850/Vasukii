@@ -1,0 +1,614 @@
+{
+  "categories": [
+    {
+      "slug": "indoor-plants",
+      "name": "Indoor Plants",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "foliage-plants",
+          "name": "Foliage Plants"
+        },
+        {
+          "slug": "hanging-plants",
+          "name": "Hanging Plants"
+        },
+        {
+          "slug": "low-light-tolerant",
+          "name": "Low-Light Tolerant Plants"
+        },
+        {
+          "slug": "indoor-flowering-plants",
+          "name": "Indoor Flowering Plants"
+        },
+        {
+          "slug": "large-indoor-plants",
+          "name": "Large Indoor Plants"
+        }
+      ]
+    },
+    {
+      "slug": "outdoor-garden-plants",
+      "name": "Outdoor & Garden Plants",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "garden-plants",
+          "name": "Garden Plants"
+        },
+        {
+          "slug": "ornamental-plants",
+          "name": "Ornamental Plants"
+        },
+        {
+          "slug": "shrubs",
+          "name": "Shrubs"
+        },
+        {
+          "slug": "landscape-plants",
+          "name": "Landscape Plants"
+        },
+        {
+          "slug": "border-plants",
+          "name": "Border Plants"
+        }
+      ]
+    },
+    {
+      "slug": "flowering-plants",
+      "name": "Flowering Plants",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "seasonal-flowering-plants",
+          "name": "Seasonal Flowering Plants"
+        },
+        {
+          "slug": "perennial-flowering-plants",
+          "name": "Perennial Flowering Plants"
+        },
+        {
+          "slug": "flowering-shrubs",
+          "name": "Flowering Shrubs"
+        },
+        {
+          "slug": "flowering-indoor-plants",
+          "name": "Indoor Flowering Plants"
+        }
+      ]
+    },
+    {
+      "slug": "herbs-kitchen-garden",
+      "name": "Herbs & Kitchen Garden",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "culinary-herbs",
+          "name": "Culinary Herbs"
+        },
+        {
+          "slug": "aromatic-herbs",
+          "name": "Aromatic Herbs"
+        },
+        {
+          "slug": "traditional-herbs",
+          "name": "Traditional Herbs"
+        }
+      ]
+    },
+    {
+      "slug": "vegetable-plants",
+      "name": "Vegetable Plants",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "leafy-vegetables",
+          "name": "Leafy Vegetables"
+        },
+        {
+          "slug": "fruiting-vegetables",
+          "name": "Fruiting Vegetables"
+        },
+        {
+          "slug": "seasonal-vegetables",
+          "name": "Seasonal Vegetables"
+        }
+      ]
+    },
+    {
+      "slug": "fruit-plants-trees",
+      "name": "Fruit Plants & Trees",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "fruit-plants",
+          "name": "Fruit Plants"
+        },
+        {
+          "slug": "fruit-trees",
+          "name": "Fruit Trees"
+        },
+        {
+          "slug": "citrus-plants",
+          "name": "Citrus Plants"
+        },
+        {
+          "slug": "tropical-fruit-plants",
+          "name": "Tropical Fruit Plants"
+        }
+      ]
+    },
+    {
+      "slug": "succulents-cacti",
+      "name": "Succulents & Cacti",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "succulents",
+          "name": "Succulents"
+        },
+        {
+          "slug": "cacti",
+          "name": "Cacti"
+        },
+        {
+          "slug": "rare-succulents",
+          "name": "Rare Succulents"
+        }
+      ]
+    },
+    {
+      "slug": "climbers-creepers",
+      "name": "Climbers & Creepers",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "flowering-climbers",
+          "name": "Flowering Climbers"
+        },
+        {
+          "slug": "foliage-climbers",
+          "name": "Foliage Climbers"
+        },
+        {
+          "slug": "creeping-plants",
+          "name": "Creeping Plants"
+        }
+      ]
+    },
+    {
+      "slug": "palms-tropical-plants",
+      "name": "Palms & Tropical Plants",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "indoor-palms",
+          "name": "Indoor Palms"
+        },
+        {
+          "slug": "outdoor-palms",
+          "name": "Outdoor Palms"
+        },
+        {
+          "slug": "tropical-foliage-plants",
+          "name": "Tropical Foliage Plants"
+        }
+      ]
+    },
+    {
+      "slug": "bonsai-specialty-plants",
+      "name": "Bonsai & Specialty Plants",
+      "kind": "plant",
+      "subs": [
+        {
+          "slug": "bonsai",
+          "name": "Bonsai"
+        },
+        {
+          "slug": "rare-plants",
+          "name": "Rare Plants"
+        },
+        {
+          "slug": "collector-plants",
+          "name": "Collector Plants"
+        },
+        {
+          "slug": "specialty-varieties",
+          "name": "Specialty Varieties"
+        }
+      ]
+    },
+    {
+      "slug": "pots-planters",
+      "name": "Pots & Planters",
+      "kind": "supply",
+      "subs": []
+    },
+    {
+      "slug": "soil-fertilizers",
+      "name": "Soil & Fertilizers",
+      "kind": "supply",
+      "subs": []
+    },
+    {
+      "slug": "seeds-bulbs",
+      "name": "Seeds & Bulbs",
+      "kind": "supply",
+      "subs": []
+    },
+    {
+      "slug": "garden-tools",
+      "name": "Garden Tools & Supplies",
+      "kind": "supply",
+      "subs": []
+    },
+    {
+      "slug": "combos-gifts",
+      "name": "Combos & Gifts",
+      "kind": "supply",
+      "subs": []
+    }
+  ],
+  "options": {
+    "environment": [
+      [
+        "indoor",
+        "Indoor"
+      ],
+      [
+        "outdoor",
+        "Outdoor"
+      ],
+      [
+        "both",
+        "Indoor / Outdoor"
+      ]
+    ],
+    "sunlight": [
+      [
+        "low-light",
+        "Low-Light Tolerant"
+      ],
+      [
+        "indirect",
+        "Indirect Light"
+      ],
+      [
+        "bright-indirect",
+        "Bright Indirect Light"
+      ],
+      [
+        "partial-sun",
+        "Partial Sun"
+      ],
+      [
+        "full-sun",
+        "Full Sun"
+      ]
+    ],
+    "maintenance": [
+      [
+        "easy",
+        "Easy"
+      ],
+      [
+        "moderate",
+        "Moderate"
+      ],
+      [
+        "advanced",
+        "Advanced"
+      ]
+    ],
+    "watering": [
+      [
+        "low",
+        "Low"
+      ],
+      [
+        "moderate",
+        "Moderate"
+      ],
+      [
+        "frequent",
+        "Frequent"
+      ]
+    ],
+    "growthHabit": [
+      [
+        "upright",
+        "Upright"
+      ],
+      [
+        "bushy",
+        "Bushy"
+      ],
+      [
+        "hanging",
+        "Hanging"
+      ],
+      [
+        "climbing",
+        "Climbing"
+      ],
+      [
+        "creeping",
+        "Creeping"
+      ],
+      [
+        "tree",
+        "Tree"
+      ],
+      [
+        "compact",
+        "Compact"
+      ]
+    ],
+    "size": [
+      [
+        "small",
+        "Small"
+      ],
+      [
+        "medium",
+        "Medium"
+      ],
+      [
+        "large",
+        "Large"
+      ]
+    ],
+    "placement": [
+      [
+        "bedroom",
+        "Bedroom"
+      ],
+      [
+        "living-room",
+        "Living Room"
+      ],
+      [
+        "balcony",
+        "Balcony"
+      ],
+      [
+        "office",
+        "Office"
+      ],
+      [
+        "desk",
+        "Desk"
+      ],
+      [
+        "garden",
+        "Garden"
+      ],
+      [
+        "outdoor-space",
+        "Outdoor Space"
+      ]
+    ]
+  },
+  "collections": [
+    {
+      "slug": "beginner-friendly",
+      "name": "Beginner-Friendly Plants",
+      "type": "rule",
+      "rule": {
+        "tagsAny": [
+          "beginner"
+        ]
+      },
+      "visible": true,
+      "order": 0
+    },
+    {
+      "slug": "low-maintenance",
+      "name": "Low-Maintenance Plants",
+      "type": "rule",
+      "rule": {
+        "tagsAny": [
+          "low-maintenance"
+        ]
+      },
+      "visible": true,
+      "order": 1
+    },
+    {
+      "slug": "low-light",
+      "name": "Low-Light Tolerant Plants",
+      "type": "rule",
+      "rule": {
+        "attr": {
+          "sunlight": [
+            "low-light"
+          ]
+        }
+      },
+      "visible": true,
+      "order": 2
+    },
+    {
+      "slug": "balcony",
+      "name": "Balcony Plants",
+      "type": "rule",
+      "rule": {
+        "attr": {
+          "placement": [
+            "balcony"
+          ]
+        }
+      },
+      "visible": true,
+      "order": 3
+    },
+    {
+      "slug": "office-desk",
+      "name": "Office & Desk Plants",
+      "type": "rule",
+      "rule": {
+        "attr": {
+          "placement": [
+            "office",
+            "desk"
+          ]
+        }
+      },
+      "visible": true,
+      "order": 4
+    },
+    {
+      "slug": "bedroom",
+      "name": "Bedroom Plants",
+      "type": "rule",
+      "rule": {
+        "attr": {
+          "placement": [
+            "bedroom"
+          ]
+        }
+      },
+      "visible": true,
+      "order": 5
+    },
+    {
+      "slug": "living-room",
+      "name": "Living Room Plants",
+      "type": "rule",
+      "rule": {
+        "attr": {
+          "placement": [
+            "living-room"
+          ]
+        }
+      },
+      "visible": true,
+      "order": 6
+    },
+    {
+      "slug": "pet-friendly",
+      "name": "Pet-Friendly Plants",
+      "type": "rule",
+      "rule": {
+        "petSafe": true
+      },
+      "visible": true,
+      "order": 7
+    },
+    {
+      "slug": "statement-large",
+      "name": "Statement & Large Plants",
+      "type": "rule",
+      "rule": {
+        "tagsAny": [
+          "statement"
+        ]
+      },
+      "visible": true,
+      "order": 8
+    },
+    {
+      "slug": "vastu-traditional",
+      "name": "Vastu & Traditional Plants",
+      "type": "rule",
+      "rule": {
+        "tagsAny": [
+          "vastu",
+          "traditional"
+        ]
+      },
+      "visible": true,
+      "order": 9
+    },
+    {
+      "slug": "gifting",
+      "name": "Plants for Gifting",
+      "type": "rule",
+      "rule": {
+        "tagsAny": [
+          "gifting"
+        ]
+      },
+      "visible": true,
+      "order": 10
+    },
+    {
+      "slug": "air-friendly",
+      "name": "Air-Friendly Indoor Plants",
+      "type": "manual",
+      "productIds": [],
+      "visible": true,
+      "order": 11
+    },
+    {
+      "slug": "best-sellers",
+      "name": "Best Sellers",
+      "type": "rule",
+      "rule": {
+        "badge": "Bestseller"
+      },
+      "visible": true,
+      "order": 12
+    },
+    {
+      "slug": "new-arrivals",
+      "name": "New Arrivals",
+      "type": "rule",
+      "rule": {
+        "flag": "isNew"
+      },
+      "visible": true,
+      "order": 13
+    },
+    {
+      "slug": "trending",
+      "name": "Trending Plants",
+      "type": "manual",
+      "productIds": [],
+      "visible": true,
+      "order": 14
+    },
+    {
+      "slug": "rare-unique",
+      "name": "Rare & Unique Plants",
+      "type": "rule",
+      "rule": {
+        "tagsAny": [
+          "rare"
+        ]
+      },
+      "visible": true,
+      "order": 15
+    },
+    {
+      "slug": "seasonal-picks",
+      "name": "Seasonal Picks",
+      "type": "rule",
+      "rule": {
+        "flag": "seasonal"
+      },
+      "visible": true,
+      "order": 16
+    },
+    {
+      "slug": "featured",
+      "name": "Featured Plants",
+      "type": "rule",
+      "rule": {
+        "flag": "featured"
+      },
+      "visible": true,
+      "order": 17
+    },
+    {
+      "slug": "all-plants",
+      "name": "All Plants",
+      "type": "rule",
+      "rule": {
+        "type": "plant"
+      },
+      "visible": true,
+      "order": 18
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import { Eyebrow, Reveal, VineDivider, AnimatedPlant } from "../components/UI.js
 import { PILLARS } from "../data.js";
 import { WHATSAPP, INSTAGRAM } from "../components/Nav.jsx";
 import SEO, { SITE_URL } from "../components/SEO.jsx";
+import CategoryTiles from "../components/CategoryTiles.jsx";
+import { useCatalog } from "../lib/store.js";
 
 const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
@@ -24,6 +26,10 @@ const LOCAL_BUSINESS_JSON_LD = {
 };
 
 export default function Home() {
+  const { products, categories } = useCatalog();
+  const counts = {};
+  products.forEach((p) => { counts[p.categorySlug] = (counts[p.categorySlug] || 0) + 1; });
+  const homeCats = categories.filter((c) => c.kind !== "supply" && counts[c.slug] > 0).sort((a, b) => counts[b.slug] - counts[a.slug]).slice(0, 8);
   return (
     <>
       <SEO
@@ -78,6 +84,21 @@ export default function Home() {
       </header>
 
       <VineDivider />
+
+      <section className="px-6 py-16 sm:py-20" aria-labelledby="home-categories">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <Eyebrow>Shop by category</Eyebrow>
+              <h2 id="home-categories" className="mt-4 font-serif text-3xl font-semibold text-stone-50 sm:text-4xl">Find your plant, fast.</h2>
+            </div>
+            <Link to="/shop#categories" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">View all categories →</Link>
+          </Reveal>
+          <CategoryTiles categories={homeCats} counts={counts} products={products} hrefFor={(slug) => `/shop?cat=${slug}#products`} />
+        </div>
+      </section>
+
+      <VineDivider flip />
 
       <section className="px-6 py-6">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 sm:grid-cols-[0.9fr_1.1fr]">
