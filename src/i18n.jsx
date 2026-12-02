@@ -31,7 +31,7 @@ const ALIASES = [
   ["तुलसी", "tulsi basil"], ["मनी प्लांट", "money plant"], ["स्नेक प्लांट", "snake plant"], ["गुलाब", "rose"], ["gulab", "rose"],
   ["मोगरा", "mogra"], ["चमेली", "jasmine"], ["एलोवेरा", "aloe"], ["नीम", "neem"], ["आम", "mango"], ["नींबू", "lemon"],
   ["गेंदा", "marigold"], ["gainda", "marigold"], ["गुड़हल", "hibiscus"], ["बोनसाई", "bonsai"], ["गमला", "pot"], ["गमले", "pot"], ["gamla", "pot"],
-  ["बीज", "seed"], ["मिट्टी", "soil"], ["खाद", "fertilizer"],
+  ["chameli", "jasmine"], ["champa", "plumeria"], ["pudina", "mint"], ["बीज", "seed"], ["मिट्टी", "soil"], ["खाद", "fertilizer"],
 ];
 export const expandQuery = (q) => {
   let out = q.toLowerCase();

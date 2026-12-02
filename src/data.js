@@ -1,5 +1,3 @@
-import catalog from "./data/catalog.json";
-
 export const PILLARS = [
   {
     tag: "Plants & pots",
@@ -97,10 +95,7 @@ export const BLOG_POSTS = [
 
 /* ---------------- shop: plants & pots ---------------- */
 
-/* Products and categories now live in src/data/catalog.json (single source of truth). */
-export const SHOP_CATEGORIES = ["All", ...catalog.categories.map((c) => c.name)];
-
-export const PRODUCTS = catalog.products;
+/* Products, categories and collections now live in src/data/catalog.json + src/data/taxonomy.json (see src/lib/store.js). */
 
 export const SHOP_TRUST = [
   { title: "Hyperlocal delivery", body: "Delivered within Lucknow city limits, usually in 1–3 days." },
