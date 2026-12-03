@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Reveal, Eyebrow, AnimatedPlant } from "../components/UI.jsx";
+import { Reveal, AnimatedPlant } from "../components/UI.jsx";
 import { PILLARS, SHOP_TRUST } from "../data.js";
 import { WHATSAPP, INSTAGRAM } from "../components/Nav.jsx";
 import SEO, { SITE_URL } from "../components/SEO.jsx";
@@ -105,8 +105,7 @@ export default function Home() {
         ></div>
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 sm:grid-cols-[1.15fr_0.85fr]">
           <div className="relative">
-            <Eyebrow>Now validating in Lucknow</Eyebrow>
-            <h1 className="mt-6 font-serif text-[52px] font-medium leading-[1.02] tracking-[-0.02em] text-stone-50 sm:text-[68px] lg:text-[84px]">
+            <h1 className="font-serif text-[52px] font-medium leading-[1.02] tracking-[-0.02em] text-stone-50 sm:text-[68px] lg:text-[84px]">
               Calm Spaces,
               <br />
               <em className="italic font-medium text-emerald-700">Rooted in Craft.</em>
@@ -120,13 +119,13 @@ export default function Home() {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-emerald-500 px-6 py-3.5 text-sm font-medium text-emerald-950 transition-colors hover:bg-emerald-800"
+                className="inline-flex items-center gap-2 rounded-full bg-[#5A7957] px-6 py-3.5 text-sm font-semibold text-[#FAF9F6] transition-transform hover:-translate-y-0.5"
               >
                 Message us on WhatsApp →
               </a>
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-stone-700 px-6 py-3.5 text-sm font-medium text-stone-50 transition-colors hover:border-stone-50"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-900/25 px-6 py-3.5 text-sm font-semibold text-stone-50 transition hover:bg-stone-900/5"
               >
                 Browse the shop
               </Link>
