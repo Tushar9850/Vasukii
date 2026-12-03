@@ -7,12 +7,12 @@ html {
 }
 
 body {
-  font-family: "Work Sans", "Noto Sans Devanagari", sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
 }
 
 ::selection {
-  background: #5a7957;
-  color: #faf9f6;
+  background: #233829;
+  color: #faf8f4;
 }
 
 /* ---------- animated potted plant (hero) ---------- */

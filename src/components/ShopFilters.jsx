@@ -17,7 +17,7 @@ export function Pill({ active, onClick, children, count, tone = "emerald" }) {
     <button
       onClick={onClick}
       aria-pressed={!!active}
-      className={"rounded-full border px-4 py-2 text-xs font-medium transition-colors " + (active ? on : "border-stone-900/15 text-stone-300 hover:border-stone-900/30 hover:text-stone-100")}
+      className={"rounded-[4px] border px-4 py-2 text-xs font-medium transition-colors " + (active ? on : "border-stone-900/15 text-stone-300 hover:border-stone-900/30 hover:text-stone-100")}
     >
       {children}
       {count !== undefined && <span className="ml-1.5 text-[10px] opacity-60">{count}</span>}
@@ -37,7 +37,7 @@ function presentValues(products, facetKey) {
 
 export function FilterPanel({ products, options, f, setF }) {
   const toggle = (k, v) => setF({ ...f, [k]: f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v] });
-  const input = "w-24 rounded-full border border-stone-900/15 bg-emerald-950 px-3 py-1.5 text-xs text-stone-50 focus:border-emerald-400 focus:outline-none";
+  const input = "w-24 rounded-[4px] border border-stone-900/15 bg-emerald-950 px-3 py-1.5 text-xs text-stone-50 focus:border-emerald-400 focus:outline-none";
   return (
     <div className="mx-auto mt-3 max-w-5xl rounded-2xl border border-stone-900/10 bg-emerald-900/30 p-5">
       <div className="grid gap-5 sm:grid-cols-2">

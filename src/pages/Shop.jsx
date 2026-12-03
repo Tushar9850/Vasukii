@@ -3,6 +3,7 @@ import { Eyebrow, Reveal } from "../components/UI.jsx";
 import { SHOP_TRUST, SHOP_INFO, SHOP_FAQ } from "../data.js";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { useCatalog } from "../lib/store.js";
+import { useCart } from "../lib/cart.js";
 import { indexProduct, searchProducts, suggest, applyFilters, sortProducts, inCollection, isAvailable, priceOf } from "../lib/catalog.js";
 import CategoryTiles from "../components/CategoryTiles.jsx";
 import { FilterPanel, ActiveFilters, Pill, EMPTY_FILTERS, countActive } from "../components/ShopFilters.jsx";
@@ -23,7 +24,6 @@ const priceNum = (p) => Number((p || "").replace(/[^\d]/g, "")) || 0;
 const inr = (n) => "₹" + n.toLocaleString("en-IN");
 const FREE_DELIVERY_ABOVE = 399;
 const DELIVERY_FEE = 75;
-const CART_KEY = "vasukii-cart-v1";
 
 const shopJsonLd = (PRODUCTS) => ({
   "@context": "https://schema.org",
@@ -75,18 +75,13 @@ function Chip({ children, tone = "default" }) {
 function ProductCard({ product, onAdd, qty }) {
   const { t } = useT();
   const message = encodeURIComponent(`Hi Vasukii! I'd like to know more about: ${product.name} (${product.price}).`);
+  const available = isAvailable(product);
   return (
     <Reveal>
-      <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-stone-900/10 bg-emerald-900/40 transition-all hover:-translate-y-1 hover:border-emerald-400/50">
-        <div className="relative h-48 w-full overflow-hidden" style={{ backgroundColor: product.tint + "22" }}>
+      <article className="group relative flex h-full flex-col">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-stone-800" style={{ backgroundColor: (product.tint || "#2f855a") + "22" }}>
           {product.image ? (
-            <img
-              src={product.image}
-              alt={product.name}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-            />
+            <img src={product.image} alt={product.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[650ms] group-hover:scale-[1.035]" />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
               <div className="h-12 w-12 rounded-full" style={{ backgroundColor: product.tint }}></div>
@@ -94,18 +89,17 @@ function ProductCard({ product, onAdd, qty }) {
             </div>
           )}
           {product.badge && (
-            <span className="absolute left-3 top-3 rounded-md bg-amber-500 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-950">
-              {product.badge}
-            </span>
+            <span className="absolute left-3 top-3 rounded-full bg-[#FAF8F4]/92 px-2.5 py-1 text-[11px] font-medium tracking-[0.02em] text-[#1C1F1A]">{product.badge}</span>
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-6">
-          <span className="mb-2 inline-block w-fit rounded-md border border-stone-900/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-300">
-            {product.category}
-          </span>
-          <h3 className="mb-1.5 text-lg font-semibold text-stone-50">{product.name}</h3>
-          <p className="mb-3 text-sm leading-relaxed text-stone-300">{product.blurb}</p>
+        <div className="flex flex-1 flex-col pt-3.5">
+          <span className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-500">{product.category}</span>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-[15px] font-medium leading-[1.35] text-stone-50 sm:text-[16px]">{product.name}</h3>
+            <span className="shrink-0 text-[14px] font-semibold tabular-nums text-stone-50 sm:text-[15px]">{product.price}</span>
+          </div>
+          <p className="mb-3 mt-1.5 text-[13px] leading-relaxed text-stone-300">{product.blurb}</p>
 
           {(product.light || product.water || product.size || product.drainage || product.level) && (
             <div className="mb-4 flex flex-wrap gap-1.5">
@@ -120,15 +114,12 @@ function ProductCard({ product, onAdd, qty }) {
           )}
 
           <div className="mt-auto">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="font-serif text-lg font-semibold text-emerald-700">{product.price}</span>
-              <span className="text-[11px] text-emerald-700/80">{isAvailable(product) ? "● In stock · Lucknow" : "○ Out of stock"}</span>
-            </div>
+            <p className="mb-2.5 text-[11px] text-stone-400">{available ? "● In stock · Lucknow" : "○ Out of stock"}</p>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onAdd(product)}
-                disabled={!isAvailable(product)}
-                className="flex-1 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-emerald-950 transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!available}
+                className="flex-1 rounded-[4px] bg-emerald-500 px-4 py-2.5 text-[13px] font-medium tracking-[0.02em] text-emerald-950 transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {qty > 0 ? `${t("addMore")} (${qty} ${t("inBasket")})` : t("add")}
               </button>
@@ -136,7 +127,7 @@ function ProductCard({ product, onAdd, qty }) {
                 href={`${WHATSAPP}?text=${message}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-stone-900/20 px-4 py-2 text-xs font-semibold text-stone-200 transition-colors hover:border-stone-900/40"
+                className="rounded-[4px] border border-stone-800 px-4 py-2.5 text-[13px] font-medium text-stone-50 transition-colors hover:border-stone-50"
               >
                 {t("ask")}
               </a>
@@ -198,9 +189,9 @@ function Basket({ items, onClose, onQty, onRemove, onClear }) {
                   </div>
                   <div className="mt-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <button onClick={() => onQty(i.name, i.qty - 1)} className="h-7 w-7 rounded-full border border-stone-900/20 text-stone-100" aria-label="Decrease quantity">−</button>
+                      <button onClick={() => onQty(i.name, i.qty - 1)} className="h-7 w-7 rounded-[4px] border border-stone-900/20 text-stone-100" aria-label="Decrease quantity">−</button>
                       <span className="w-5 text-center text-sm text-stone-50">{i.qty}</span>
-                      <button onClick={() => onQty(i.name, i.qty + 1)} className="h-7 w-7 rounded-full border border-stone-900/20 text-stone-100" aria-label="Increase quantity">+</button>
+                      <button onClick={() => onQty(i.name, i.qty + 1)} className="h-7 w-7 rounded-[4px] border border-stone-900/20 text-stone-100" aria-label="Increase quantity">+</button>
                     </div>
                     <button onClick={() => onRemove(i.name)} className="text-xs text-stone-400 hover:text-amber-300">{t("remove")}</button>
                   </div>
@@ -228,7 +219,7 @@ function Basket({ items, onClose, onQty, onRemove, onClear }) {
               href={`${WHATSAPP}?text=${orderText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 block rounded-full bg-emerald-500 px-6 py-3.5 text-center text-sm font-semibold text-emerald-950"
+              className="mt-4 block rounded-[4px] bg-emerald-500 px-6 py-3.5 text-center text-sm font-semibold text-emerald-950"
             >
               {t("send")}
             </a>
@@ -260,38 +251,9 @@ export default function Shop() {
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(24);
-  const [cart, setCart] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-    } catch {
-      return [];
-    }
-  });
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    } catch {
-      /* storage unavailable — basket just won't persist */
-    }
-  }, [cart]);
-
-  const addToCart = (p) => {
-    setCart((c) => {
-      const found = c.find((i) => i.name === p.name);
-      return found
-        ? c.map((i) => (i.name === p.name ? { ...i, qty: i.qty + 1 } : i))
-        : [...c, { name: p.name, price: p.price, qty: 1 }];
-    });
-    setOpen(true);
-  };
-  const setQty = (name, qty) =>
-    setCart((c) => (qty <= 0 ? c.filter((i) => i.name !== name) : c.map((i) => (i.name === name ? { ...i, qty } : i))));
-  const removeItem = (name) => setCart((c) => c.filter((i) => i.name !== name));
-
-  const count = cart.reduce((t, i) => t + i.qty, 0);
-  const qtyOf = (name) => cart.find((i) => i.name === name)?.qty || 0;
+  const { cart, add: addToCart0, setQty, remove: removeItem, clear: clearCart, count, qtyOf } = useCart();
+  const [open, setOpen] = useState(params.get("bag") === "1");
+  const addToCart = (p) => { addToCart0(p); setOpen(true); };
 
   const catNames = useMemo(() => {
     const m = {};
@@ -341,7 +303,7 @@ export default function Shop() {
   const resetAll = () => { setParams({}, { replace: true }); setQuery(""); setPetSafeOnly(false); setSituation(null); setFilters(EMPTY_FILTERS); };
 
   const select =
-    "rounded-full border border-stone-900/15 bg-emerald-950 px-4 py-2 text-xs font-medium text-stone-200 focus:border-emerald-400 focus:outline-none";
+    "rounded-[4px] border border-stone-900/15 bg-emerald-950 px-4 py-2 text-xs font-medium text-stone-200 focus:border-emerald-400 focus:outline-none";
 
   return (
     <>
@@ -416,7 +378,7 @@ export default function Shop() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("search")}
             aria-label="Search the shop"
-            className="w-full max-w-xs rounded-full border border-stone-900/15 bg-emerald-950 px-4 py-2 text-sm text-stone-50 placeholder-stone-500 focus:border-emerald-400 focus:outline-none"
+            className="w-full max-w-xs rounded-[4px] border border-stone-900/15 bg-emerald-950 px-4 py-2 text-sm text-stone-50 placeholder-stone-500 focus:border-emerald-400 focus:outline-none"
           />
           <datalist id="shop-suggestions">
             {suggestions.map((s2) => <option key={s2.id || s2.label} value={s2.label}>{s2.via}</option>)}
@@ -462,7 +424,7 @@ export default function Shop() {
               onClick={() => setSituation(situation === x.id ? null : x.id)}
               aria-pressed={situation === x.id}
               className={
-                "min-h-10 rounded-full border px-4 py-2 text-xs font-medium transition-colors " +
+                "min-h-10 rounded-[4px] border px-4 py-2 text-xs font-medium transition-colors " +
                 (situation === x.id ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-900/15 text-stone-200 hover:border-stone-900/30")
               }
             >
@@ -498,7 +460,7 @@ export default function Shop() {
             <p className="text-stone-300">No products match your filters.</p>
             <button
               onClick={resetAll}
-              className="mt-4 rounded-full border border-stone-900/20 px-5 py-2 text-xs font-semibold text-stone-200"
+              className="mt-4 rounded-[4px] border border-stone-900/20 px-5 py-2 text-xs font-semibold text-stone-200"
             >
               Clear filters
             </button>
@@ -512,7 +474,7 @@ export default function Shop() {
         )}
         {visible.length > limit && (
           <div className="mt-8 text-center">
-            <button onClick={() => setLimit((n) => n + 24)} className="rounded-full border border-stone-900/20 px-6 py-2.5 text-xs font-semibold text-stone-200 hover:border-stone-900/40">
+            <button onClick={() => setLimit((n) => n + 24)} className="rounded-[4px] border border-stone-900/20 px-6 py-2.5 text-xs font-semibold text-stone-200 hover:border-stone-900/40">
               Show more ({visible.length - limit} left)
             </button>
           </div>
@@ -565,7 +527,7 @@ export default function Shop() {
             href={WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-emerald-950 transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-[4px] bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-emerald-950 transition-transform hover:-translate-y-0.5"
           >
             Request it on WhatsApp →
           </a>
@@ -575,7 +537,7 @@ export default function Shop() {
       {/* floating basket button */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-24 right-5 z-40 flex items-center gap-2 rounded-full bg-amber-500 px-5 py-3 text-sm font-semibold text-emerald-950 shadow-lg"
+        className="fixed bottom-24 right-5 z-40 flex items-center gap-2 rounded-[4px] bg-amber-500 px-5 py-3 text-sm font-semibold text-emerald-950 shadow-lg"
         aria-label="Open basket"
       >
         Basket
@@ -583,7 +545,7 @@ export default function Shop() {
       </button>
 
       {open && (
-        <Basket items={cart} onClose={() => setOpen(false)} onQty={setQty} onRemove={removeItem} onClear={() => setCart([])} />
+        <Basket items={cart} onClose={() => setOpen(false)} onQty={setQty} onRemove={removeItem} onClear={clearCart} />
       )}
     </>
   );
