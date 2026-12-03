@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Reveal } from "../components/UI.jsx";
+import { Reveal, Eyebrow, AnimatedPlant } from "../components/UI.jsx";
 import { PILLARS, SHOP_TRUST } from "../data.js";
 import { WHATSAPP, INSTAGRAM } from "../components/Nav.jsx";
 import SEO, { SITE_URL } from "../components/SEO.jsx";
@@ -97,21 +97,46 @@ export default function Home() {
         <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-[4px] bg-stone-50 px-5 py-3 text-[13px] tracking-wide text-emerald-950 shadow-lg">✓ {toast}</div>
       )}
 
-      {/* ---------------- hero ---------------- */}
-      <header className="relative h-[78vh] max-h-[860px] min-h-[540px] w-full overflow-hidden bg-[#1C1F1A] md:h-[86vh]">
-        <SmartImg src={MEDIA.hero} dark alt="" className="h-full w-full object-cover object-center opacity-90" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(28,31,26,0.14) 0%, rgba(28,31,26,0.22) 48%, rgba(24,27,22,0.78) 100%)" }} />
-        <div className="absolute inset-0 mx-auto flex max-w-[1360px] flex-col justify-end px-5 pb-12 md:px-12 md:pb-20">
-          <div className="max-w-[620px]">
-            <p className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF8F4]/90">Lucknow · Plants, pots &amp; garden care</p>
-            <h1 className="mb-4 font-serif text-[42px] font-normal leading-[1.06] tracking-[-0.02em] text-[#FAF8F4] sm:text-[52px] md:text-[64px]">Calm Spaces, Rooted in Craft.</h1>
-            <p className="mb-8 max-w-[500px] text-[15px] leading-[1.6] text-[#FAF8F4]/85 md:text-[18px]">Plants, pots and garden care from local growers and gardeners, starting right here in Lucknow.</p>
-            <div className="flex flex-wrap items-center gap-5 sm:gap-7">
-              <Link to="/shop" className="rounded-[4px] bg-[#FAF8F4] px-7 py-3.5 text-[14px] font-medium tracking-[0.02em] text-[#1C1F1A] transition-colors hover:bg-white">Shop the collection</Link>
-              <button onClick={() => scrollTo("spaces")} className="group inline-flex items-center gap-2 border-b border-[#FAF8F4]/40 py-2 text-[14px] font-medium text-[#FAF8F4] transition-colors hover:border-[#FAF8F4]">
-                Explore spaces <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </button>
+      {/* ---------------- hero (animated plant, as in the original design) ---------------- */}
+      <header className="relative overflow-hidden px-6 pb-24 pt-20 sm:pt-24">
+        <div
+          className="pointer-events-none absolute -right-40 -top-52 h-[640px] w-[640px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(110,139,106,0.16) 0%, rgba(110,139,106,0) 70%)" }}
+        ></div>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 sm:grid-cols-[1.15fr_0.85fr]">
+          <div className="relative">
+            <Eyebrow>Now validating in Lucknow</Eyebrow>
+            <h1 className="mt-6 font-serif text-[52px] font-medium leading-[1.02] tracking-[-0.02em] text-stone-50 sm:text-[68px] lg:text-[84px]">
+              Calm Spaces,
+              <br />
+              <em className="italic font-medium text-emerald-700">Rooted in Craft.</em>
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-stone-300">
+              Vasukii brings local growers, gardeners and designers onto one platform, so your
+              space gets exactly what it needs — starting right here in Lucknow.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-emerald-500 px-6 py-3.5 text-sm font-medium text-emerald-950 transition-colors hover:bg-emerald-800"
+              >
+                Message us on WhatsApp →
+              </a>
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-stone-700 px-6 py-3.5 text-sm font-medium text-stone-50 transition-colors hover:border-stone-50"
+              >
+                Browse the shop
+              </Link>
             </div>
+          </div>
+
+          <div className="relative flex aspect-square w-full max-w-[440px] items-center justify-center justify-self-center">
+            <div className="absolute aspect-square w-full max-w-[380px] rounded-full border border-emerald-300/20"></div>
+            <div className="absolute aspect-square w-full max-w-[460px] rounded-full border border-dashed border-emerald-300/10"></div>
+            <AnimatedPlant />
           </div>
         </div>
       </header>
