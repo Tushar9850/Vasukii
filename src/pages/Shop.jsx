@@ -4,6 +4,7 @@ import { SHOP_TRUST, SHOP_INFO, SHOP_FAQ } from "../data.js";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { useCatalog } from "../lib/store.js";
 import { useCart } from "../lib/cart.js";
+import { useSaved } from "../lib/saved.js";
 import { indexProduct, searchProducts, suggest, applyFilters, sortProducts, inCollection, isAvailable, priceOf } from "../lib/catalog.js";
 import CategoryTiles from "../components/CategoryTiles.jsx";
 import { FilterPanel, ActiveFilters, Pill, EMPTY_FILTERS, countActive } from "../components/ShopFilters.jsx";
@@ -72,7 +73,7 @@ function Chip({ children, tone = "default" }) {
   );
 }
 
-function ProductCard({ product, onAdd, qty }) {
+function ProductCard({ product, onAdd, qty, saved, onSave }) {
   const { t } = useT();
   const message = encodeURIComponent(`Hi Vasukii! I'd like to know more about: ${product.name} (${product.price}).`);
   const available = isAvailable(product);
@@ -88,6 +89,15 @@ function ProductCard({ product, onAdd, qty }) {
               <span className="text-xs text-stone-400">{t("noPhoto")}</span>
             </div>
           )}
+          <button
+            type="button"
+            onClick={() => onSave(product.name)}
+            aria-pressed={saved}
+            aria-label={saved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
+            className="absolute right-2.5 top-2.5 rounded-full bg-[#FAF8F4]/90 p-2 text-[#1C1F1A] transition-colors hover:bg-white"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill={saved ? "#9E6346" : "none"} stroke={saved ? "#9E6346" : "currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z" /></svg>
+          </button>
           {product.badge && (
             <span className="absolute left-3 top-3 rounded-full bg-[#FAF8F4]/92 px-2.5 py-1 text-[11px] font-medium tracking-[0.02em] text-[#1C1F1A]">{product.badge}</span>
           )}
@@ -252,6 +262,8 @@ export default function Shop() {
   const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(24);
   const { cart, add: addToCart0, setQty, remove: removeItem, clear: clearCart, count, qtyOf } = useCart();
+  const { ids: savedIds, toggle: toggleSave } = useSaved();
+  const savedOnly = params.get("saved") === "1";
   const [open, setOpen] = useState(params.get("bag") === "1");
   const addToCart = (p) => { addToCart0(p); setOpen(true); };
 
@@ -280,25 +292,26 @@ export default function Shop() {
       if (activeCol && !inCollection(p, activeCol)) return false;
       if (sit && !sit.test(p)) return false;
       if (petSafeOnly && p.petSafe !== true) return false;
+      if (savedOnly && !savedIds.includes(p.name)) return false;
       return true;
     });
     if (query.trim()) list = searchProducts(list, indexes, query);
     list = applyFilters(list, filters);
     if (sort !== "featured") list = sortProducts(list, sort);
     return list;
-  }, [PRODUCTS, indexes, cat, sub, activeCol, situation, petSafeOnly, query, filters, sort]);
+  }, [PRODUCTS, indexes, cat, sub, activeCol, situation, petSafeOnly, savedOnly, savedIds, query, filters, sort]);
 
   useEffect(() => { setLimit(24); }, [cat, sub, colSlug, situation, petSafeOnly, query, filters, sort]);
   const suggestions = useMemo(() => suggest(PRODUCTS, query), [PRODUCTS, query]);
   const shopLd = useMemo(() => shopJsonLd(PRODUCTS), [PRODUCTS]);
   const nActive = countActive(filters);
-  const browseMode = !cat && !colSlug && !query.trim() && !situation && !petSafeOnly && nActive === 0;
+  const browseMode = !cat && !colSlug && !savedOnly && !query.trim() && !situation && !petSafeOnly && nActive === 0;
   const plantCats = categories.filter((c) => c.kind !== "supply" && catCount[c.slug] > 0);
   const supplyCats = categories.filter((c) => c.kind === "supply" && catCount[c.slug] > 0);
   const location = useLocation();
   useEffect(() => {
     const id = location.hash.replace("#", "");
-    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    if (id) setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); if (id === "search") document.getElementById("shop-search")?.focus(); }, 80);
   }, [location.hash, location.search]);
   const resetAll = () => { setParams({}, { replace: true }); setQuery(""); setPetSafeOnly(false); setSituation(null); setFilters(EMPTY_FILTERS); };
 
@@ -369,9 +382,10 @@ export default function Shop() {
         </section>
       ) : null}
 
-      <section className="px-6 pb-4">
+      <section id="search" className="scroll-mt-24 px-6 pb-4">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3">
           <input
+            id="shop-search"
             type="search"
             list="shop-suggestions"
             value={query}
@@ -411,6 +425,7 @@ export default function Shop() {
             ...(activeCat ? [{ label: activeCat.name, remove: () => setParam("cat", "") }] : []),
             ...(sub ? [{ label: catNames[sub] || sub, remove: () => setParam("sub", "") }] : []),
             ...(activeCol ? [{ label: activeCol.name, remove: () => setParam("col", "") }] : []),
+            ...(savedOnly ? [{ label: "Saved items", remove: () => setParam("saved", "") }] : []),
           ]}
         />
       </section>
@@ -468,7 +483,7 @@ export default function Shop() {
         ) : (
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visible.slice(0, limit).map((product) => (
-              <ProductCard key={product.id || product.name} product={product} onAdd={addToCart} qty={qtyOf(product.name)} />
+              <ProductCard key={product.id || product.name} product={product} onAdd={addToCart} qty={qtyOf(product.name)} saved={savedIds.includes(product.name)} onSave={toggleSave} />
             ))}
           </div>
         )}

@@ -8,6 +8,7 @@ import SmartImg from "../components/SmartImg.jsx";
 import { MEDIA, TESTIMONIALS } from "../data/media.js";
 import { useCatalog } from "../lib/store.js";
 import { useCart } from "../lib/cart.js";
+import { useSaved } from "../lib/saved.js";
 import { inCollection, isAvailable } from "../lib/catalog.js";
 
 const LOCAL_BUSINESS_JSON_LD = {
@@ -60,6 +61,7 @@ const tagLabel = (t) => t.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase
 export default function Home() {
   const { products, collections } = useCatalog();
   const { add, qtyOf } = useCart();
+  const saved = useSaved();
   const [light, setLight] = useState(0);
   const [upkeep, setUpkeep] = useState(0);
   const [toast, setToast] = useState("");
@@ -116,19 +118,19 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3.5">
               <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#signature-edit"
+                onClick={(e) => { e.preventDefault(); scrollTo("signature-edit"); }}
                 className="inline-flex items-center gap-2 rounded-full bg-[#5A7957] px-6 py-3.5 text-sm font-semibold text-[#FAF9F6] transition-transform hover:-translate-y-0.5"
               >
-                Message us on WhatsApp →
+                Shop Signature →
               </a>
-              <Link
-                to="/shop"
+              <a
+                href="#spaces"
+                onClick={(e) => { e.preventDefault(); scrollTo("spaces"); }}
                 className="inline-flex items-center gap-2 rounded-full border border-stone-900/25 px-6 py-3.5 text-sm font-semibold text-stone-50 transition hover:bg-stone-900/5"
               >
-                Browse the shop
-              </Link>
+                Explore spaces
+              </a>
             </div>
           </div>
 
@@ -192,10 +194,15 @@ export default function Home() {
             const inBag = qtyOf(p.name);
             return (
               <article key={p.id || p.name} className="group flex flex-col">
-                <Link to={`/shop?q=${encodeURIComponent(p.name.split(" (")[0])}#products`} className="relative block aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-stone-800 bg-emerald-900" aria-label={`View ${p.name} in the shop`}>
-                  <SmartImg src={p.image} alt="" tone={p.tint ? `${p.tint}22` : undefined} className="h-full w-full object-cover transition-transform duration-[650ms] group-hover:scale-[1.035]" />
-                  {tag && <span className="absolute left-3 top-3 rounded-full bg-[#FAF8F4]/90 px-2.5 py-1 text-[11px] font-medium tracking-[0.02em] text-[#1C1F1A]">{tag}</span>}
-                </Link>
+                <div className="relative">
+                  <Link to={`/shop?q=${encodeURIComponent(p.name.split(" (")[0])}#products`} className="relative block aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-stone-800 bg-emerald-900" aria-label={`View ${p.name} in the shop`}>
+                    <SmartImg src={p.image} alt="" tone={p.tint ? `${p.tint}22` : undefined} className="h-full w-full object-cover transition-transform duration-[650ms] group-hover:scale-[1.035]" />
+                    {tag && <span className="absolute left-3 top-3 rounded-full bg-[#FAF8F4]/90 px-2.5 py-1 text-[11px] font-medium tracking-[0.02em] text-[#1C1F1A]">{tag}</span>}
+                  </Link>
+                  <button type="button" onClick={() => saved.toggle(p.name)} aria-pressed={saved.has(p.name)} aria-label={saved.has(p.name) ? `Remove ${p.name} from saved` : `Save ${p.name}`} className="absolute right-2.5 top-2.5 rounded-full bg-[#FAF8F4]/90 p-2 text-[#1C1F1A] transition-colors hover:bg-white">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill={saved.has(p.name) ? "#9E6346" : "none"} stroke={saved.has(p.name) ? "#9E6346" : "currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z" /></svg>
+                  </button>
+                </div>
                 <div className="flex flex-1 flex-col justify-between pt-3.5">
                   <div>
                     <div className="flex items-start justify-between gap-2">
