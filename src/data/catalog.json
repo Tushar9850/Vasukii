@@ -784,7 +784,11 @@
           "balcony"
         ]
       },
-      "attrsVerified": false
+      "attrsVerified": false,
+      "heightCm": [
+        76,
+        91
+      ]
     },
     {
       "id": "MD-001",
@@ -2306,7 +2310,11 @@
           "office"
         ]
       },
-      "attrsVerified": false
+      "attrsVerified": false,
+      "heightCm": [
+        15,
+        20
+      ]
     },
     {
       "id": "CS-004",
@@ -2356,7 +2364,11 @@
           "office"
         ]
       },
-      "attrsVerified": false
+      "attrsVerified": false,
+      "heightCm": [
+        25,
+        30
+      ]
     },
     {
       "id": "CS-005",
@@ -2402,7 +2414,11 @@
           "desk"
         ]
       },
-      "attrsVerified": false
+      "attrsVerified": false,
+      "heightCm": [
+        15,
+        20
+      ]
     },
     {
       "id": "PT-001",

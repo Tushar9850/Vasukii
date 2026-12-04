@@ -5,6 +5,7 @@ import { PILLARS, SHOP_TRUST } from "../data.js";
 import { WHATSAPP, INSTAGRAM } from "../components/Nav.jsx";
 import SEO, { SITE_URL } from "../components/SEO.jsx";
 import SmartImg from "../components/SmartImg.jsx";
+import SpacePreview from "../components/SpacePreview.jsx";
 import { MEDIA, TESTIMONIALS } from "../data/media.js";
 import { useCatalog } from "../lib/store.js";
 import { useCart } from "../lib/cart.js";
@@ -78,6 +79,11 @@ export default function Home() {
   const signature = useMemo(() => {
     const score = (p) => (p.featured ? 4 : 0) + (p.badge ? 2 : 0) + (p.image ? 1 : 0);
     return [...plants].sort((a, b) => score(b) - score(a)).slice(0, 8);
+  }, [plants]);
+
+  const previewPlants = useMemo(() => {
+    const rank = (p) => (p.heightCm ? 2 : 0) + (p.image ? 1 : 0);
+    return [...plants].filter((p) => p.heightCm || p.image).sort((a, b) => rank(b) - rank(a)).slice(0, 5);
   }, [plants]);
 
   const matches = useMemo(() => {
@@ -275,6 +281,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------------- see it in your space ---------------- */}
+      {previewPlants.length > 0 && <SpacePreview plants={previewPlants} onAddToBag={addToBag} />}
 
       {/* ---------------- story ---------------- */}
       <section className="mx-auto max-w-[1360px] px-5 py-16 md:px-12 md:py-28" aria-labelledby="h-story">
