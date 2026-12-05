@@ -10,30 +10,9 @@ import SmartImg from "./SmartImg.jsx";
  * Room photos are mood references only (they are never scaled to match the plant).
  */
 export const ROOM_PRESETS = [
-  {
-    id: "living-room",
-    label: "Living Room",
-    ceilingLabel: "Reference Ceiling: 10 ft",
-    referenceFt: 10,
-    referenceName: "Ceiling",
-    backdrop: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: "bedroom",
-    label: "Bedroom",
-    ceilingLabel: "Reference Ceiling: 9.5 ft",
-    referenceFt: 9.5,
-    referenceName: "Ceiling",
-    backdrop: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: "balcony",
-    label: "Balcony",
-    ceilingLabel: "Reference Railing: 3.5 ft",
-    referenceFt: 3.5,
-    referenceName: "Railing",
-    backdrop: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1400&q=85",
-  },
+  { id: "living-room", label: "Living Room", ceilingLabel: "Reference Ceiling: 10 ft", referenceFt: 10, referenceName: "Ceiling", backdrop: "/rooms/living-room.jpg" },
+  { id: "bedroom", label: "Bedroom", ceilingLabel: "Reference Ceiling: 9.5 ft", referenceFt: 9.5, referenceName: "Ceiling", backdrop: "/rooms/bedroom.jpg" },
+  { id: "hall", label: "Hall", ceilingLabel: "Reference Ceiling: 10 ft", referenceFt: 10, referenceName: "Ceiling", backdrop: "/rooms/hall.jpg" },
 ];
 
 const formatINR = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
