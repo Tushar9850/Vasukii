@@ -1,19 +1,39 @@
 import React, { useRef, useState } from "react";
 import SmartImg from "./SmartImg.jsx";
-import { MEDIA } from "../data/media.js";
 
 /**
  * "See it in your space" visualizer. Generic: it renders whatever `items` it is given.
  * Item shape: { id, name, shortLabel, botanicalName, heightCm: [min,max]|null, vessel, lightRequirement,
  *               wateringCadence, careNote, priceInr, image, tint }
  * Props: items, initialRoomId, initialItemId, bagCount, onAddToBag(item, room), onSelectItem(item)
- * The vertical bar shows the plant's REAL height as a share of the reference ceiling; it is hidden when no height is listed.
+ * The vertical bar shows the plant's REAL height as a share of the room's reference height (ceiling, or railing on the balcony); it is hidden when no height is listed.
  * Room photos are mood references only (they are never scaled to match the plant).
  */
-export const ROOM_SETTINGS = [
-  { id: "living", label: "Living Room", ceilingFt: 10, contextLabel: "Reference ceiling: 10 ft", roomNote: "Living room setting", backdrop: MEDIA.rooms.living },
-  { id: "bedroom", label: "Bedroom", ceilingFt: 9.5, contextLabel: "Reference ceiling: 9.5 ft", roomNote: "Bedroom setting", backdrop: MEDIA.rooms.bedroom },
-  { id: "balcony", label: "Balcony", ceilingFt: 9, contextLabel: "Reference ceiling: 9 ft", roomNote: "Covered balcony setting", backdrop: MEDIA.rooms.balcony },
+export const ROOM_PRESETS = [
+  {
+    id: "living-room",
+    label: "Living Room",
+    ceilingLabel: "Reference Ceiling: 10 ft",
+    referenceFt: 10,
+    referenceName: "Ceiling",
+    backdrop: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
+  },
+  {
+    id: "bedroom",
+    label: "Bedroom",
+    ceilingLabel: "Reference Ceiling: 9.5 ft",
+    referenceFt: 9.5,
+    referenceName: "Ceiling",
+    backdrop: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85",
+  },
+  {
+    id: "balcony",
+    label: "Balcony",
+    ceilingLabel: "Reference Railing: 3.5 ft",
+    referenceFt: 3.5,
+    referenceName: "Railing",
+    backdrop: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1400&q=85",
+  },
 ];
 
 const formatINR = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
@@ -25,7 +45,7 @@ const Icon = ({ children, className = "h-3.5 w-3.5" }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 
-export default function SeeItInYourSpace({ items, initialRoomId = "living", initialItemId, bagCount = 0, onAddToBag, onSelectItem }) {
+export default function SeeItInYourSpace({ items, initialRoomId = "living-room", initialItemId, bagCount = 0, onAddToBag, onSelectItem }) {
   const [roomId, setRoomId] = useState(initialRoomId);
   const [itemId, setItemId] = useState(initialItemId || items[0]?.id);
   const [zoom, setZoom] = useState(100);
@@ -33,14 +53,14 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living", init
   const [justAdded, setJustAdded] = useState(false);
   const detailsRef = useRef(null);
 
-  const room = ROOM_SETTINGS.find((r) => r.id === roomId) || ROOM_SETTINGS[0];
+  const room = ROOM_PRESETS.find((r) => r.id === roomId) || ROOM_PRESETS[0];
   const item = items.find((i) => i.id === itemId) || items[0];
   if (!item) return null;
 
   const visualScale = zoom / 100;
   const h = item.heightCm;
-  const ceilingCm = room.ceilingFt * 30.48;
-  const share = h ? Math.min(100, Math.max(2, Math.round((((h[0] + h[1]) / 2) / ceilingCm) * 100))) : null; // real proportion
+  const referenceCm = room.referenceFt * 30.48;
+  const share = h ? Math.min(100, Math.max(2, Math.round((((h[0] + h[1]) / 2) / referenceCm) * 100))) : null; // real proportion
 
   const select = (i) => { setItemId(i.id); setJustAdded(false); onSelectItem?.(i); };
   const add = () => { onAddToBag?.(item, room); setJustAdded(true); window.setTimeout(() => setJustAdded(false), 2000); };
@@ -59,7 +79,7 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living", init
             <p className="mt-1 text-[13px] text-[#5C6158] md:text-[14px]">Compare a plant's listed height against a typical room. Room photos are for mood, not to scale.</p>
           </div>
           <div role="tablist" aria-label="Select room setting" className="inline-flex items-center gap-1 self-start rounded-[8px] border border-[#E3DFD6] bg-[#FAF8F4] p-1 sm:self-auto">
-            {ROOM_SETTINGS.map((r) => (
+            {ROOM_PRESETS.map((r) => (
               <button key={r.id} type="button" role="tab" aria-selected={r.id === room.id} onClick={() => setRoomId(r.id)}
                 className={"cursor-pointer rounded-[6px] px-3.5 py-1.5 text-[12px] font-medium transition-all duration-200 md:text-[13px] " + (r.id === room.id ? "bg-[#233829] text-white shadow-sm" : "bg-transparent text-[#5C6158] hover:text-[#1C1F1A]")}>
                 {r.label}
@@ -76,13 +96,13 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living", init
           <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(28,31,26,0.14) 0%, rgba(28,31,26,0.06) 50%, rgba(28,31,26,0.28) 100%)" }} />
 
           <div className="absolute left-3.5 top-3.5 z-10 inline-flex items-center rounded-[6px] bg-[#233829]/90 px-3.5 py-1.5 text-[11px] font-medium tabular-nums tracking-[0.01em] text-[#FAF8F4] shadow-sm backdrop-blur-sm sm:left-5 sm:top-5 sm:text-[12px]">
-            {room.contextLabel} · {h ? `${ftRange(h)} tall` : "Height not listed yet"}
+            {room.ceilingLabel} · {h ? `${ftRange(h)} tall` : "Height not listed yet"}
           </div>
 
           {/* real-proportion height bar (only when the product lists a height) */}
           {share !== null && (
             <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-5 top-16 z-10 hidden flex-col items-center justify-between sm:flex">
-              <span className="rounded border border-[#E3DFD6] bg-[#FAF8F4]/85 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[#1C1F1A]">{room.ceilingFt} ft</span>
+              <span className="rounded border border-[#E3DFD6] bg-[#FAF8F4]/85 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[#1C1F1A]">{room.referenceFt} ft</span>
               <div className="relative my-2 flex w-[2px] flex-1 items-end justify-center rounded-full bg-[#FAF8F4]/55">
                 <div className="w-[3px] rounded-full bg-[#9E6346] transition-all duration-300" style={{ height: `${share}%` }} />
               </div>
@@ -169,7 +189,7 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living", init
               <div className={card}>
                 <div className={cardHead}><Icon><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2" /></Icon><span>Sunlight &amp; room</span></div>
                 <p className="text-[13px] font-medium text-[#1C1F1A]">{item.lightRequirement || "Ask us about the best spot"}</p>
-                <p className="mt-1 text-[12px] text-[#5C6158]">{room.roomNote}</p>
+                <p className="mt-1 text-[12px] text-[#5C6158]">{room.label} setting</p>
               </div>
               <div className={card}>
                 <div className={cardHead}><Icon><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" /></Icon><span>Watering &amp; care</span></div>
