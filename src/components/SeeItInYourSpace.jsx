@@ -15,6 +15,8 @@ export const ROOM_PRESETS = [
   { id: "hall", label: "Hall", ceilingLabel: "Reference Ceiling: 10 ft", referenceFt: 10, referenceName: "Ceiling", backdrop: "/rooms/hall.jpg" },
 ];
 
+const ZOOM_MIN = 70;
+const ZOOM_MAX = 130;
 const formatINR = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const toFt = (cm) => Math.round((cm / 30.48) * 10) / 10;
 const cmRange = (h) => (h[0] === h[1] ? `${h[0]} cm` : `${h[0]} – ${h[1]} cm`);
@@ -55,7 +57,7 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living-room",
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 id="vasukii-space-heading" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1C1F1A] md:text-[13px]">See it in your space</h2>
-            <p className="mt-1 text-[13px] text-[#5C6158] md:text-[14px]">Compare a plant's listed height against a typical room. Room photos are for mood, not to scale.</p>
+            <p className="mt-1 text-[13px] text-[#5C6158] md:text-[14px]">Compare a plant's listed height against a typical room. The room photo is for mood, not to scale. Use zoom to enlarge or shrink the plant card.</p>
           </div>
           <div role="tablist" aria-label="Select room setting" className="inline-flex items-center gap-1 self-start rounded-[8px] border border-[#E3DFD6] bg-[#FAF8F4] p-1 sm:self-auto">
             {ROOM_PRESETS.map((r) => (
@@ -69,9 +71,7 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living-room",
 
         {/* stage */}
         <div className="relative aspect-[4/3] max-h-[680px] min-h-[380px] w-full overflow-hidden rounded-[12px] border border-[#E3DFD6] bg-[#F2EFE9] shadow-sm sm:aspect-[16/10] lg:aspect-[16/9.5]">
-          <div className="h-full w-full origin-center transition-transform duration-300 ease-out" style={{ transform: `scale(${visualScale})` }}>
-            <SmartImg src={room.backdrop} dark alt="" className="h-full w-full object-cover object-center" />
-          </div>
+          <SmartImg src={room.backdrop} dark alt="" className="h-full w-full object-cover object-center" />
           <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(28,31,26,0.14) 0%, rgba(28,31,26,0.06) 50%, rgba(28,31,26,0.28) 100%)" }} />
 
           <div className="absolute left-3.5 top-3.5 z-10 inline-flex items-center rounded-[6px] bg-[#233829]/90 px-3.5 py-1.5 text-[11px] font-medium tabular-nums tracking-[0.01em] text-[#FAF8F4] shadow-sm backdrop-blur-sm sm:left-5 sm:top-5 sm:text-[12px]">
@@ -90,7 +90,7 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living-room",
           )}
 
           {/* inset preview card */}
-          <div className="absolute bottom-3.5 right-3.5 z-20 w-[168px] rounded-[10px] border border-[#E3DFD6] bg-[#FAF8F4] p-2.5 shadow-xl sm:bottom-5 sm:right-5 sm:w-[228px] sm:p-3.5 md:w-[244px]">
+          <div className="absolute bottom-3.5 right-3.5 z-20 w-[168px] origin-bottom-right rounded-[10px] border border-[#E3DFD6] bg-[#FAF8F4] p-2.5 shadow-xl transition-transform duration-300 ease-out sm:bottom-5 sm:right-5 sm:w-[228px] sm:p-3.5 md:w-[244px]" style={{ transform: `scale(${visualScale})` }}>
             <div className="relative mb-2.5 aspect-[4/4.3] w-full overflow-hidden rounded-[6px] border border-[#E3DFD6] bg-[#F2EFE9]">
               <SmartImg src={item.image} alt={item.name} tone={item.tint ? `${item.tint}33` : undefined} className="h-full w-full object-cover transition-all duration-300" />
               <span className="absolute bottom-2 right-2 rounded-[4px] border border-[#E3DFD6] bg-[#FAF8F4]/95 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#1C1F1A]">{formatINR(item.priceInr)}</span>
@@ -125,9 +125,15 @@ export default function SeeItInYourSpace({ items, initialRoomId = "living-room",
 
           <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
             <div className="flex items-center gap-2.5">
-              <label htmlFor="vasukii-zoom-slider" className="select-none text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C6158]">Zoom</label>
-              <input id="vasukii-zoom-slider" type="range" min={80} max={120} step={2} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} aria-label="Zoom the room view" className="w-24 cursor-pointer accent-[#233829] sm:w-28" />
-              <span className="w-9 text-right text-[11px] tabular-nums text-[#5C6158]">{zoom}%</span>
+              <label htmlFor="vasukii-zoom-slider" className="select-none text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C6158]">Zoom plant</label>
+              <button type="button" onClick={() => setZoom((z) => Math.max(ZOOM_MIN, z - 10))} disabled={zoom <= ZOOM_MIN} aria-label="Zoom out plant" className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E3DFD6] text-[#1C1F1A] transition-colors hover:bg-[#F2EFE9] disabled:cursor-not-allowed disabled:opacity-40">
+                <Icon><path d="M5 12h14" /></Icon>
+              </button>
+              <input id="vasukii-zoom-slider" type="range" min={ZOOM_MIN} max={ZOOM_MAX} step={5} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} aria-label="Zoom the plant in or out" className="w-20 cursor-pointer accent-[#233829] sm:w-28" />
+              <button type="button" onClick={() => setZoom((z) => Math.min(ZOOM_MAX, z + 10))} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in plant" className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E3DFD6] text-[#1C1F1A] transition-colors hover:bg-[#F2EFE9] disabled:cursor-not-allowed disabled:opacity-40">
+                <Icon><path d="M12 5v14M5 12h14" /></Icon>
+              </button>
+              <button type="button" onClick={() => setZoom(100)} className="w-10 cursor-pointer text-right text-[11px] tabular-nums text-[#5C6158] hover:text-[#1C1F1A]" title="Reset zoom" aria-label={`Zoom ${zoom} percent. Reset to 100 percent`}>{zoom}%</button>
             </div>
             <button type="button" onClick={add} className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] bg-[#233829] px-4 py-2 text-[12px] font-medium tabular-nums tracking-[0.01em] text-[#FAF8F4] transition-colors hover:bg-[#18281D] md:text-[13px]">
               {justAdded ? (
