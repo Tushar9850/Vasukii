@@ -6,9 +6,9 @@ export const MEDIA = {
   hero: u("photo-1600585154340-be6161a56a0c", 2000),
   story: u("photo-1618221195710-dd6b41faaea6", 1200),
   rooms: {
-    living: u("photo-1600210492486-724fe5c67fb0", 1200),
-    balcony: u("photo-1598928506311-c55ded91a20c", 1200),
-    study: u("photo-1586023492125-27b2c045efd7", 1200),
+    living: u("photo-1600210492486-724fe5c67fb0", 1600),
+    bedroom: u("photo-1616594039964-ae9021a400a0", 1600),
+    balcony: u("photo-1600607687939-ce8a6c25118c", 1600),
   },
   spaces: {
     balcony: u("photo-1598902108854-10e335adac99", 900),

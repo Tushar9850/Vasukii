@@ -5,12 +5,13 @@ import { PILLARS, SHOP_TRUST } from "../data.js";
 import { WHATSAPP, INSTAGRAM } from "../components/Nav.jsx";
 import SEO, { SITE_URL } from "../components/SEO.jsx";
 import SmartImg from "../components/SmartImg.jsx";
-import SpacePreview from "../components/SpacePreview.jsx";
+import SeeItInYourSpace from "../components/SeeItInYourSpace.jsx";
+import { TAXONOMY_OPTIONS as OPT } from "../lib/store.js";
 import { MEDIA, TESTIMONIALS } from "../data/media.js";
 import { useCatalog } from "../lib/store.js";
 import { useCart } from "../lib/cart.js";
 import { useSaved } from "../lib/saved.js";
-import { inCollection, isAvailable } from "../lib/catalog.js";
+import { inCollection, isAvailable, priceOf } from "../lib/catalog.js";
 
 const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
@@ -61,7 +62,7 @@ const tagLabel = (t) => t.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase
 
 export default function Home() {
   const { products, collections } = useCatalog();
-  const { add, qtyOf } = useCart();
+  const { add, qtyOf, count: bagCount } = useCart();
   const saved = useSaved();
   const [light, setLight] = useState(0);
   const [upkeep, setUpkeep] = useState(0);
@@ -81,9 +82,20 @@ export default function Home() {
     return [...plants].sort((a, b) => score(b) - score(a)).slice(0, 8);
   }, [plants]);
 
-  const previewPlants = useMemo(() => {
+  // Products shown in "See it in your space", mapped to the visualizer's item shape. Only real catalogue data is used.
+  const spaceItems = useMemo(() => {
     const rank = (p) => (p.heightCm ? 2 : 0) + (p.image ? 1 : 0);
-    return [...plants].filter((p) => p.heightCm || p.image).sort((a, b) => rank(b) - rank(a)).slice(0, 5);
+    const label = (list, vals) => (vals || []).map((v) => list.find(([x]) => x === v)?.[1]).filter(Boolean).join(", ");
+    return [...plants].filter((p) => p.heightCm || p.image).sort((a, b) => rank(b) - rank(a)).slice(0, 5).map((p) => {
+      const base = p.name.split(" (")[0];
+      return {
+        id: p.id || p.name, raw: p, name: base, shortLabel: base.length > 18 ? base.slice(0, 16) + "…" : base,
+        botanicalName: p.botanicalName || "", heightCm: p.heightCm || null, vessel: p.size && /pot/i.test(p.size) ? p.size : "",
+        lightRequirement: p.light || label(OPT.sunlight, p.attrs?.sunlight),
+        wateringCadence: p.water || (p.attrs?.watering ? `${label(OPT.watering, [p.attrs.watering])} watering needs` : ""),
+        careNote: p.blurb || "", priceInr: priceOf(p), image: p.image, tint: p.tint,
+      };
+    });
   }, [plants]);
 
   const matches = useMemo(() => {
@@ -283,7 +295,7 @@ export default function Home() {
       </section>
 
       {/* ---------------- see it in your space ---------------- */}
-      {previewPlants.length > 0 && <SpacePreview plants={previewPlants} onAddToBag={addToBag} />}
+      {spaceItems.length > 0 && <SeeItInYourSpace items={spaceItems} bagCount={bagCount} onAddToBag={(item) => addToBag(item.raw)} />}
 
       {/* ---------------- story ---------------- */}
       <section className="mx-auto max-w-[1360px] px-5 py-16 md:px-12 md:py-28" aria-labelledby="h-story">
