@@ -35,8 +35,9 @@ export default function Nav() {
               {open ? <path d="M6 6l12 12M18 6l-12 12" /> : <path d="M4 8h16M4 12h16M4 16h16" />}
             </svg>
           </button>
-          <Link to="/" onClick={() => setOpen(false)} className="font-serif text-[26px] font-medium uppercase tracking-[0.18em] text-stone-50 md:text-[28px]">
-            Vasukii
+          <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2 sm:gap-2.5" aria-label="Vasukii, home">
+            <img src="/vasukii-mark.png" alt="" width="33" height="32" className="h-7 w-auto sm:h-8" />
+            <span className="font-serif text-[21px] font-medium uppercase tracking-[0.14em] text-stone-50 sm:text-[26px] sm:tracking-[0.18em] md:text-[28px]">Vasukii</span>
           </Link>
         </div>
 
@@ -61,7 +62,7 @@ export default function Nav() {
           </Link>
           <Link to="/shop?bag=1" aria-label={`Open basket, ${count} items`} className="flex items-center gap-2 py-2 pl-2 pr-1 text-[13px] font-medium text-stone-50 transition-colors hover:text-emerald-500">
             <Icon><path d="M6 7h12l-1 13H7L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></Icon>
-            <span className="tabular-nums">Bag ({count})</span>
+            <span className="tabular-nums"><span className="hidden sm:inline">Bag </span>({count})</span>
           </Link>
         </div>
       </div>
