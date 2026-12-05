@@ -114,6 +114,8 @@ export function buildProductDoc(f, cats) {
     createdAt: f.createdAt || now(),
   };
   if (f.type === "plant") doc_.attrs = attrs; else delete doc_.attrs;
+  const hs = Array.isArray(f.heightCm) ? f.heightCm.map(Number).filter((n) => n > 0) : [];
+  if (hs.length) doc_.heightCm = [Math.min(...hs), Math.max(...hs)]; else delete doc_.heightCm; // plant height in cm, used by "See it in your space"
   delete doc_.petSafeInput;
   if (doc_.petSafe === "" || doc_.petSafe === "unknown") delete doc_.petSafe;
   return clean(doc_);

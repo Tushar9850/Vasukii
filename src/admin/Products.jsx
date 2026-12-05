@@ -149,6 +149,13 @@ function ProductForm({ initial, cats, tags, onSaved, onCancel, refreshTags }) {
             <Field label="Watering">{sel(f.attrs.watering, (v) => setA("watering", v), OPT.watering)}</Field>
             <Field label="Growth habit">{sel(f.attrs.growthHabit, (v) => setA("growthHabit", v), OPT.growthHabit)}</Field>
             <Field label="Plant size">{sel(f.attrs.size, (v) => setA("size", v), OPT.size)}</Field>
+            <Field label="Height (cm), optional" hint="Used by the 'See it in your space' preview. Leave blank if unknown.">
+              <div className="flex items-center gap-2">
+                <input type="number" min="0" className={inputCls} placeholder="Min" value={f.heightCm?.[0] ?? ""} onChange={(e) => set("heightCm", [e.target.value, f.heightCm?.[1] ?? ""])} />
+                <span className="text-xs text-stone-400">to</span>
+                <input type="number" min="0" className={inputCls} placeholder="Max" value={f.heightCm?.[1] ?? ""} onChange={(e) => set("heightCm", [f.heightCm?.[0] ?? "", e.target.value])} />
+              </div>
+            </Field>
             <Field label="Pet safety (only if verified)">
               <select className={inputCls} value={f.petSafe} onChange={(e) => set("petSafe", e.target.value)}>
                 <option value="">Unknown / unverified</option><option value="yes">Verified pet-safe</option><option value="no">Toxic to pets</option>
